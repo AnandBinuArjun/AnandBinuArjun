@@ -19,7 +19,7 @@ jobs:
 
     steps:
       - name: Checkout profile repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: Generate live developer dashboard
         env:
