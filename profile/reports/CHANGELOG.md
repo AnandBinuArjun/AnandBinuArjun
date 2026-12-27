@@ -1,3 +1,4 @@
 # Public repository changes
 
-Initial inventory recorded on 2026-12-27. Future refreshes compare stable repository IDs.
+- 2026-12-27 · Released SENTINEL-IOT MYSQL-REDIS-RELEASE
+- 2026-12-27 · Released REDRECON-X v1.0.0
