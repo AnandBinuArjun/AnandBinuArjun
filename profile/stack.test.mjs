@@ -142,3 +142,13 @@ test("REST tree and blob integration scans only selected files, follows no symli
   assert.equal(calls.length, 2);
   assert(calls[1].endsWith("/blobs/0"));
 });
+test("unavailable source preserves languages without reporting absent controls", async () => {
+  const repo = {name:"example",nameWithOwner:"owner/example",defaultBranchRef:{target:{oid:"abc"}}};
+  const missing = async () => new Response(null, {status:404});
+  const result = await scanRepository(repo, {Go:50}, "fixture", missing);
+  assert.deepEqual(result.tech, {Go:0.8});
+  assert.equal(result.files, undefined);
+  await assert.rejects(scanRepository(repo, {}, "fixture", async () => {
+    throw Error("API budget exhausted");
+  }), /budget/);
+});

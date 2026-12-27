@@ -328,13 +328,19 @@ export async function scanRepository(repo, languages, token, request = fetch) {
       },
       signal: AbortSignal.timeout(25000),
     });
+    if ([403, 404, 409, 410, 451].includes(res.status)) {
+      console.warn("Optional source unavailable for " + repo.name + " (HTTP " + res.status + ")");
+      return null;
+    }
     if (!res.ok)
       throw Error(
         "Stack scan failed for " + repo.name + " (HTTP " + res.status + ")",
       );
     return res.json();
   }
-  const { tree, truncated } = await get("trees/" + sha + "?recursive=1");
+  const listing = await get("trees/" + sha + "?recursive=1");
+  if (!listing) return record;
+  const { tree, truncated } = listing;
   if (truncated) console.warn("Partial tree: " + repo.name);
   const paths = new Set(
     tree
@@ -359,7 +365,7 @@ export async function scanRepository(repo, languages, token, request = fetch) {
     console.warn("Manifest limit reached for " + repo.name);
   for (const f of manifests.slice(0, 16)) {
     const blob = await get("blobs/" + f.sha);
-    if (blob.encoding !== "base64") continue;
+    if (blob?.encoding !== "base64") continue;
     try {
       inspect(
         record,
