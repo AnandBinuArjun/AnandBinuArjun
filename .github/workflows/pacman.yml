@@ -33,7 +33,7 @@ jobs:
           done
 
       - name: Publish pacman assets
-        uses: crazy-max/ghaction-github-pages@v3.1.0
+        uses: crazy-max/ghaction-github-pages@v5.1.0
         with:
           target_branch: pacman-output
           build_dir: dist
