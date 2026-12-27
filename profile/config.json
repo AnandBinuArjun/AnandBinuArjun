@@ -1,0 +1,424 @@
+{
+  "username": "anandbinuarjun",
+  "name": "ANAND",
+  "fullName": "Anand Binu Arjun",
+  "role": "Independent Cybersecurity Engineer",
+  "location": "Birmingham, UK",
+  "photo": "face.png",
+  "mask": "M0 117L18 107 26 94 33 92 40 84 41 41 Q48 4 89 12 Q120 12 128 46 L137 65 123 70 121 90 114 96 110 111 105 113 100 125 Q96 140 84 138 L96 129 Q119 137 123 155 H0Z",
+  "about": [
+    {
+      "message": "build CyberSaathi for everyday digital safety",
+      "date": "Dec 2026"
+    },
+    {
+      "message": "study OT incident response and industrial networks",
+      "date": "Dec 2026"
+    },
+    {
+      "message": "launch the IdentitySentinel lab",
+      "date": "Nov 2026"
+    },
+    {
+      "message": "start managing IT and cybersecurity operations",
+      "date": "Mar 2024"
+    }
+  ],
+  "stack": [
+    "Python",
+    "TypeScript",
+    "Rust",
+    "JavaScript",
+    "CSS",
+    "React",
+    "Next.js",
+    "Vite",
+    "Tailwind CSS",
+    "React Native",
+    "FastAPI",
+    "Node.js",
+    "Celery",
+    "WebSockets",
+    "Docker",
+    "GitHub Actions",
+    "Terraform",
+    "Azure",
+    "SQLAlchemy",
+    "PostgreSQL",
+    "SQLite",
+    "Redis",
+    "Prisma",
+    "NumPy",
+    "pandas",
+    "scikit-learn"
+  ],
+  "projects": [
+    {
+      "name": "CyberSaathi",
+      "url": "https://github.com/AnandBinuArjun/cybersaathi",
+      "description": "Get practical guidance for staying safe online.",
+      "language": "TypeScript",
+      "tags": [
+        "Privacy",
+        "Safety"
+      ]
+    },
+    {
+      "name": "ForensicNexus",
+      "url": "https://github.com/AnandBinuArjun/FORENSIC-NEXUS",
+      "description": "Track digital evidence and reconstruct incident timelines.",
+      "language": "Python",
+      "tags": [
+        "DFIR",
+        "Evidence"
+      ]
+    },
+    {
+      "name": "IdentitySentinel",
+      "url": "https://github.com/AnandBinuArjun/IdentitySentinel",
+      "description": "Review privileged access across AD, Entra ID and AWS.",
+      "language": "Python",
+      "tags": [
+        "IAM",
+        "PAM",
+        "Zero Trust"
+      ]
+    },
+    {
+      "name": "NadaVerse",
+      "url": "https://github.com/AnandBinuArjun/NadaVerse",
+      "description": "Learn and practise Carnatic music with interactive lessons.",
+      "language": "TypeScript",
+      "tags": [
+        "Music",
+        "Education"
+      ]
+    }
+  ],
+  "links": {
+    "Instagram": "https://www.instagram.com/anand.barjun/",
+    "GitHub": "https://github.com/AnandBinuArjun",
+    "LinkedIn": "https://www.linkedin.com/in/anand-b-arjun",
+    "Email": "mailto:contact@abarjun.online"
+  },
+  "portfolio": "https://abarjun.online/",
+  "intro": "I build tools for identity security, incident response and online safety.",
+  "impact": {
+    "role": "Former Director of IT & Cybersecurity",
+    "metrics": [
+      [
+        16,
+        "Engineers led"
+      ],
+      [
+        18,
+        "Interns led"
+      ],
+      [
+        5,
+        "Products built"
+      ],
+      [
+        25,
+        "Security tests"
+      ],
+      [
+        2,
+        "Investigations"
+      ],
+      [
+        3,
+        "Countries"
+      ]
+    ]
+  },
+  "expertise": [
+    [
+      "Network security",
+      "Fortinet · Snort · VPN"
+    ],
+    [
+      "Cloud security",
+      "AWS IAM · VPC"
+    ],
+    [
+      "Identity",
+      "RBAC · PAM · IGA"
+    ],
+    [
+      "SOC operations",
+      "Splunk · Log triage"
+    ],
+    [
+      "Digital forensics",
+      "Evidence · Timelines"
+    ],
+    [
+      "App security",
+      "OWASP · API security"
+    ],
+    [
+      "Governance",
+      "ISO 27001 · Audits"
+    ],
+    [
+      "Automation",
+      "Python · PowerShell"
+    ]
+  ],
+  "research": {
+    "topic": "Automated penetration testing",
+    "method": "Deep reinforcement learning",
+    "summary": [
+      "My MSc dissertation explored how an agent",
+      "can learn to choose its next testing step",
+      "in a controlled environment."
+    ]
+  },
+  "education": {
+    "degree": "MSc Cybersecurity",
+    "university": "Birmingham City University",
+    "credentials": [
+      [
+        "RHCSA",
+        "Red Hat Certified",
+        "System Administrator"
+      ],
+      [
+        "RHCE",
+        "Red Hat Certified",
+        "Engineer"
+      ]
+    ]
+  },
+  "music": {
+    "title": "Carnatic violin",
+    "copy": [
+      "I play the violin and build NadaVerse,",
+      "a space to learn and practise Carnatic music."
+    ],
+    "url": "https://nadaverse.abarjun.online/"
+  },
+  "dynamicStack": {
+    "enabled": true,
+    "maxTechnologies": 32,
+    "excludeForks": true,
+    "excludeArchived": true,
+    "alwaysInclude": [
+      "Splunk",
+      "Fortinet",
+      "Snort",
+      "Linux",
+      "AWS",
+      "PowerShell"
+    ],
+    "exclude": []
+  },
+  "sync": {
+    "avatar": true,
+    "identity": true,
+    "bio": true,
+    "links": true,
+    "activity": true,
+    "pins": true,
+    "originalAvatarSHA256": "2dfeca3c532e51bbb97bb517650361a4e8dc082692b0d453f5ea531284029fb7",
+    "featured": [],
+    "linkChecks": true,
+    "sites": [
+      "https://forensicnexus.abarjun.online",
+      "https://cyfra.vercel.app",
+      "https://c0de-commit.vercel.app",
+      "https://github.com/AnandBinuArjun/LLM-Driven-Threat-Hunting-Assistant-for-Machine",
+      "https://github.com/AnandBinuArjun/Cyber-RANGE-Enterprise",
+      "https://github.com/AnandBinuArjun/FORENSIC-NEXUS",
+      "https://github.com/AnandBinuArjun/cloundsentinel",
+      "https://github.com/AnandBinuArjun/IdentitySentinel",
+      "https://github.com/AnandBinuArjun/threat-intelligence-cti-analysis",
+      "https://github.com/AnandBinuArjun/local-ai-siem",
+      "https://github.com/AnandBinuArjun/SENTINEL-IOT",
+      "https://github.com/AnandBinuArjun/cybersaathi",
+      "https://github.com/AnandBinuArjun/FORENSIC-NEXUS",
+      "https://github.com/AnandBinuArjun/IdentitySentinel",
+      "https://github.com/AnandBinuArjun/NadaVerse"
+    ]
+  },
+  "availability": {
+    "status": "Open to cybersecurity opportunities",
+    "roles": "Cloud security / Identity / Incident response",
+    "location": "United Kingdom · Remote or hybrid",
+    "cv": "profile/Anand-CV.pdf"
+  },
+  "birthday": "09-11",
+  "seasonal": true,
+  "career": [
+    [
+      "Mar 2024",
+      "IT and cybersecurity management"
+    ],
+    [
+      "Jun 2026",
+      "Director of IT & Cybersecurity"
+    ],
+    [
+      "Jul 2026",
+      "MSc Cybersecurity · Birmingham City University"
+    ],
+    [
+      "Dec 2026",
+      "Independent engineering · CYFRA and C0DE.COMMIT"
+    ]
+  ],
+  "places": [
+    [
+      "India",
+      "Education and development",
+      77,
+      11
+    ],
+    [
+      "UK",
+      "Study and professional work",
+      -2,
+      53
+    ],
+    [
+      "UAE",
+      "Previous professional work",
+      54,
+      24
+    ],
+    [
+      "USA",
+      "Project users",
+      -96,
+      38
+    ]
+  ],
+  "brands": [
+    [
+      "Anand Binu Arjun",
+      "Portfolio and contact",
+      "https://abarjun.online/"
+    ],
+    [
+      "CYFRA",
+      "Security and business software",
+      "https://github.com/AnandBinuArjun/cyfra"
+    ],
+    [
+      "C0DE.COMMIT",
+      "Development and security",
+      "https://www.instagram.com/c0de.commit/"
+    ],
+    [
+      "CyberSaathi",
+      "Everyday digital safety",
+      "https://github.com/AnandBinuArjun/cybersaathi"
+    ],
+    [
+      "NadaVerse",
+      "Carnatic music education",
+      "https://nadaverse.abarjun.online/"
+    ]
+  ],
+  "labs": [
+    [
+      "AI and security",
+      "LLM-Driven-Threat-Hunting-Assistant-for-Machine"
+    ],
+    [
+      "Cyber range",
+      "Cyber-RANGE-Enterprise"
+    ],
+    [
+      "Digital forensics",
+      "FORENSIC-NEXUS"
+    ],
+    [
+      "Cloud security",
+      "cloundsentinel"
+    ],
+    [
+      "Identity",
+      "IdentitySentinel"
+    ],
+    [
+      "Threat intelligence",
+      "threat-intelligence-cti-analysis"
+    ],
+    [
+      "Local AI",
+      "local-ai-siem"
+    ],
+    [
+      "IoT security",
+      "SENTINEL-IOT"
+    ]
+  ],
+  "cv": {
+    "period": "March 2024 to December 2026",
+    "description": [
+      "Promoted from IT management to director in June 2026. Led 16 engineers and 18 interns across product development and security.",
+      "Delivered five products, conducted 25 security assessments and worked on two investigations. Reviewed privileged access, segmented cloud networks, investigated Splunk alerts and led internal audits aligned with ISO 27001."
+    ]
+  },
+  "review": {
+    "lastReviewed": "2026-12-27",
+    "reviewDays": 90,
+    "inactiveDays": 180,
+    "showcase": [
+      [
+        "Cloud security",
+        "CloudSentinel",
+        "cloundsentinel",
+        "detections/engine.py",
+        "CloudTrail and Azure logs use different event formats.",
+        "Normalise events before matching rules and grouping them by actor.",
+        "One event model supports nine documented detection rules.",
+        "AWS / Azure",
+        "Normalise",
+        "9 rules",
+        "Review"
+      ],
+      [
+        "Identity security",
+        "IdentitySentinel",
+        "IdentitySentinel",
+        "docs/evidence/VERIFICATION_REPORT.md",
+        "A missing access-policy signal can mask excess privileges.",
+        "Separate unknown evidence from a pass and deny access by default.",
+        "The project verification report records 24 passing lab tests.",
+        "AD / Entra",
+        "Evidence",
+        "Policy",
+        "Audit trail"
+      ],
+      [
+        "SOC engineering",
+        "CyberRange",
+        "Cyber-RANGE-Enterprise",
+        "docs/ATTACK_COVERAGE.md",
+        "A detection can fire on ordinary activity.",
+        "Pair each Sigma rule with a positive and a negative fixture.",
+        "50 rules, 100 synthetic fixtures and 40 technique IDs.",
+        "Log source",
+        "Sigma",
+        "SPL / KQL",
+        "Fixtures"
+      ],
+      [
+        "Digital forensics",
+        "ForensicNexus",
+        "FORENSIC-NEXUS",
+        "SECURITY.md",
+        "Investigators need to separate raw evidence from derived data.",
+        "Preserve originals and verify file hashes before analysis.",
+        "The alpha documents custody controls. Independent review is pending.",
+        "Original",
+        "Verify",
+        "Timeline",
+        "Case file"
+      ]
+    ]
+  }
+}

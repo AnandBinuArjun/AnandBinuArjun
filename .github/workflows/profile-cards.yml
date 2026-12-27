@@ -1,0 +1,47 @@
+name: Profile cards
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - 'profile/**'
+      - '!profile/cards/**'
+      - '!profile/reports/**'
+      - '!profile/exports/**'
+      - '!profile/history.json'
+      - '!profile/Anand-CV.pdf'
+      - 'package*.json'
+permissions:
+  contents: write
+concurrency:
+  group: profile-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run fetch
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: npm run render && npm test
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md profile/reports profile/cards profile/exports profile/history.json profile/Anand-CV.pdf
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh profile cards"
+            git push
+          fi
+      - name: Report refresh failure
+        if: failure()
+        run: |
+          echo "::error::Profile refresh failed. Check the first failed step before retrying."
+          echo "[Review the failed profile refresh]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)" >> "$GITHUB_STEP_SUMMARY"

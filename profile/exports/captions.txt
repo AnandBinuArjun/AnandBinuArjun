@@ -1,0 +1,19 @@
+LinkedIn
+
+How do I distinguish an unknown access decision from a safe one? How do I know a detection handles normal events? I documented the design choices behind four security projects and linked the implementation or test evidence for each.
+
+CloudSentinel — https://github.com/anandbinuarjun/cloundsentinel/blob/main/detections/engine.py
+
+IdentitySentinel — https://github.com/anandbinuarjun/IdentitySentinel/blob/main/docs/evidence/VERIFICATION_REPORT.md
+
+CyberRange — https://github.com/anandbinuarjun/Cyber-RANGE-Enterprise/blob/main/docs/ATTACK_COVERAGE.md
+
+ForensicNexus — https://github.com/anandbinuarjun/FORENSIC-NEXUS/blob/main/SECURITY.md
+
+The detection metrics come from synthetic fixtures. The forensic platform is in alpha.
+
+Instagram
+
+Four security engineering projects, from cloud events to digital evidence. Swipe through the problem, the design decision and what I tested. Explore the repositories through my portfolio at https://abarjun.online/
+
+#Cybersecurity #DetectionEngineering #CloudSecurity #DigitalForensics

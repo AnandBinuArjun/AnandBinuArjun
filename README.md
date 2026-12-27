@@ -1,290 +1,120 @@
-<div align="center">
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img loading="lazy" src="profile/cards/header-light.svg" width="100%" alt="Anand B Arjun · Independent Cybersecurity Engineer · United Kingdom"></picture><br>
+<a href="https://abarjun.online/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/summary-dark.svg"><img loading="lazy" src="profile/cards/summary-light.svg" width="100%" alt="Security engineer in the UK. Led 16 engineers and 18 interns. Five products delivered. Open portfolio."></picture></a><br>
+<a href="profile/Anand-CV.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/availability-dark.svg"><img loading="lazy" src="profile/cards/availability-light.svg" width="100%" alt="Open to cybersecurity opportunities · Cloud security / Identity / Incident response · United Kingdom · Remote or hybrid · Download CV"></picture></a><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/impact-dark.svg"><img loading="lazy" src="profile/cards/impact-light.svg" width="100%" alt="Professional achievements · Former Director of IT &amp; Cybersecurity · 16 Engineers led, 18 Interns led, 5 Products built, 25 Security tests, 2 Investigations, 3 Countries"></picture><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg"><img loading="lazy" src="profile/cards/projects-light.svg" width="100%" alt="Selected projects"></picture><br>
+<a href="https://github.com/AnandBinuArjun/cybersaathi"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg"><img loading="lazy" src="profile/cards/project-1-light.svg" width="49%" alt="CyberSaathi · Get practical guidance for staying safe online. · TypeScript · Stars 0 · Forks 0 · Issues 0 · Created 2026-12-26 · Revision 8016296 · Licence unavailable"></picture></a> <a href="https://github.com/AnandBinuArjun/FORENSIC-NEXUS"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg"><img loading="lazy" src="profile/cards/project-2-light.svg" width="49%" alt="ForensicNexus · Track digital evidence and reconstruct incident timelines. · Python · Stars 0 · Forks 0 · Issues unavailable · Release v0.1.0-alpha · Revision ffd8835 · Licence Apache-2.0"></picture></a><br>
+<a href="https://github.com/AnandBinuArjun/IdentitySentinel"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg"><img loading="lazy" src="profile/cards/project-3-light.svg" width="49%" alt="IdentitySentinel · Review privileged access across AD, Entra ID and AWS. · Python · Stars 0 · Forks 0 · Issues 0 · Created 2026-11-26 · Revision 4cba02f · Licence unavailable"></picture></a> <a href="https://github.com/AnandBinuArjun/NadaVerse"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg"><img loading="lazy" src="profile/cards/project-4-light.svg" width="49%" alt="NadaVerse · Learn and practise Carnatic music with interactive lessons. · TypeScript · Stars 0 · Forks 0 · Issues unavailable · Created 2026-10-16 · Revision f7e375f · Licence unavailable"></picture></a><br>
+</p>
+<details><summary><strong>Engineering case studies and architecture</strong></summary>
 
-<img src="./assets/hero.svg" width="100%" alt="Anand Binu Arjun cybersecurity engineer profile hero"/>
-
-</div>
-
-<div align="center">
-
-[ **IDENTITY** ](#identity) · [ **SOC** ](#security-operations) · [ **STACK** ](#technology-matrix) · [ **BUILDS** ](#featured-security-builds) · [ **RESEARCH** ](#research-lab) · [ **TELEMETRY** ](#github-activity) · [ **CONNECT** ](#connect)
-
-</div>
-
-## SECURITY COMMAND CENTER
-
-<img src="./assets/security-command-center.gif?v=4" width="100%" alt="Animated cybersecurity command center showing role, domains, operating mode and engineering principles"/>
-
-<details>
-<summary><b>▸ COMMAND CENTER DATA</b></summary>
-
-| SYSTEM | CURRENT STATE | SCOPE |
-|:---|:---|:---|
-| **ROLE** | Director · IT & Cyber Security | Mints Global |
-| **PRIMARY MODE** | BUILD → DETECT → EXPLAIN → VERIFY | Security engineering |
-| **ACTIVE DOMAINS** | AI Security · CTI · IoT · DFIR · SOC | Research + engineering |
-| **PUBLIC PROJECTS** | **53** | GitHub public repositories |
-| **OPERATING PRINCIPLE** | Evidence before claim · Verify before action | Human-governed security |
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/graph-dark.svg"><img loading="lazy" src="profile/cards/graph-light.svg" width="100%" alt="Skills and evidence. Cloud security / CloudSentinel; Identity security / IdentitySentinel; SOC engineering / CyberRange; Digital forensics / ForensicNexus"></picture><br>
+<a href="https://github.com/anandbinuarjun/cloundsentinel/blob/main/detections/engine.py"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/case-0-dark.svg"><img loading="lazy" src="profile/cards/case-0-light.svg" width="49%" alt="Cloud security · CloudSentinel · CloudTrail and Azure logs use different event formats. · Normalise events before matching rules and grouping them by actor. · One event model supports nine documented detection rules."></picture></a> <a href="https://github.com/anandbinuarjun/IdentitySentinel/blob/main/docs/evidence/VERIFICATION_REPORT.md"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/case-1-dark.svg"><img loading="lazy" src="profile/cards/case-1-light.svg" width="49%" alt="Identity security · IdentitySentinel · A missing access-policy signal can mask excess privileges. · Separate unknown evidence from a pass and deny access by default. · The project verification report records 24 passing lab tests."></picture></a><br>
+<a href="https://github.com/anandbinuarjun/Cyber-RANGE-Enterprise/blob/main/docs/ATTACK_COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/case-2-dark.svg"><img loading="lazy" src="profile/cards/case-2-light.svg" width="49%" alt="SOC engineering · CyberRange · A detection can fire on ordinary activity. · Pair each Sigma rule with a positive and a negative fixture. · 50 rules, 100 synthetic fixtures and 40 technique IDs."></picture></a> <a href="https://github.com/anandbinuarjun/FORENSIC-NEXUS/blob/main/SECURITY.md"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/case-3-dark.svg"><img loading="lazy" src="profile/cards/case-3-light.svg" width="49%" alt="Digital forensics · ForensicNexus · Investigators need to separate raw evidence from derived data. · Preserve originals and verify file hashes before analysis. · The alpha documents custody controls. Independent review is pending."></picture></a><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/design-dark.svg"><img loading="lazy" src="profile/cards/design-light.svg" width="100%" alt="CloudSentinel: AWS / Azure to Normalise to 9 rules to Review. IdentitySentinel: AD / Entra to Evidence to Policy to Audit trail. CyberRange: Log source to Sigma to SPL / KQL to Fixtures. ForensicNexus: Original to Verify to Timeline to Case file"></picture><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/tree-dark.svg"><img loading="lazy" src="profile/cards/tree-light.svg" width="100%" alt="Cloud logs · Rule design · 9 detections · Identity · Policy tests · 24 lab tests · SOC analysis · Sigma rules · 100 fixtures · Forensics · File integrity · Alpha review"></picture><br>
+</p>
 
 </details>
 
-> **MISSION:** Build practical security systems that turn telemetry, intelligence and automation into explainable, verifiable decisions.
-
----
-
-## EXPERIENCE
-
-<img src="./assets/experience-timeline.gif?v=4" width="100%" alt="Animated cybersecurity engineering experience timeline"/>
-
-### Mints Global · Director — IT & Cyber Security
-**Current**
-
-Leading cybersecurity engineering, security product development and technical security initiatives across offensive security, incident response, cloud/application security, OT/IoT security, AI security and security products including ShieldDesk.
-
-> Engineering focus: security automation · AI-assisted analysis · evidence-driven decisions · production-minded architecture.
-
----
-
-## SECURITY CAPABILITY MATRIX
-
-<img src="./assets/capability-matrix.gif?v=4" width="100%" alt="Animated security capability matrix"/>
-
-| Capability | Engineering Focus | Representative Systems |
-|:---|:---|:---|
-| **SOC / Detection** | Alert normalization · investigation · response | ShieldDesk |
-| **Threat Intelligence** | IOC extraction · ATT&CK mapping · knowledge graphs | CTI Analysis |
-| **IoT Security** | Honeypots · telemetry · botnet detection | SENTINEL-IoT |
-| **AI Security** | LLM workflows · verification · human governance | ShieldDesk · AI research |
-| **DFIR** | Evidence handling · forensic automation · analysis | Forensic Automation |
-| **Identity Security** | Identity graphs · risk analytics | TOTAL ENTITY |
-| **Security Automation** | APIs · orchestration · agents · MCP | CODEX CYBERSTRIKE |
-| **Secure Engineering** | Backend · infrastructure · access control · auditability | Python · FastAPI · Docker |
-
----
-
-## NOW / NEXT / EXPLORING
-
-<img src="./assets/roadmap.gif?v=4" width="100%" alt="Animated now next and exploring cybersecurity roadmap"/>
-
-| NOW | NEXT | EXPLORING |
-|:---|:---|:---|
-| ShieldDesk | Security knowledge graph | Agentic SOC |
-| AI security research | Autonomous security validation | LLM security |
-| Security automation | Remediation workflows | Advanced DFIR |
-| CTI engineering | MCP security tooling | Security digital twins |
-
----
-
-## CASE FILES
-
-<img src="./assets/case-files.gif?v=4" width="100%" alt="Animated cybersecurity case files interface"/>
-
-### CASE FILE 001 · SHIELDDESK
-**AI-assisted SOC control plane**
-
-**Problem** → Security telemetry and investigations need structured analysis, evidence and controlled action.  
-**Approach** → Alert normalization · investigation · blast-radius analysis · remediation planning.  
-**Security model** → Human governance · RBAC · audit trail · evidence controls · signed dispatch.  
-**Access** → [Repository](https://github.com/Mints-ai/SHIELD-DESK)
-
-### CASE FILE 002 · SENTINEL-IoT
-**IoT threat detection & honeypot system**
-
-**Problem** → Detect and understand hostile activity against exposed IoT-style services.  
-**Approach** → Vulnerable-service emulation · attack capture · telemetry · dashboard/API.  
-**Security model** → Isolated experimentation · observable attack activity · detection-focused analysis.  
-**Access** → [Repository](https://github.com/AnandBinuArjun/SENTINEL-IoT)
-
-### CASE FILE 003 · CTI ANALYSIS
-**Threat intelligence analysis pipeline**
-
-**Problem** → Convert unstructured threat intelligence into actionable security relationships.  
-**Approach** → IOC extraction · MITRE ATT&CK mapping · relation extraction · knowledge graph.  
-**Security model** → Evidence-linked intelligence with LLM-assisted analysis.  
-**Access** → [Repository](https://github.com/AnandBinuArjun/threat-intelligence-cti-analysis)
-
----
-
-## IDENTITY
-
-**Cybersecurity Engineer · AI Security Builder · Researcher**
-
-AI security · threat intelligence · IoT/embedded security · digital forensics · secure systems
-
-<img src="./identity-security-id.svg?v=1" width="100%" alt="Animated Anand Binu Arjun security identity and engineering dashboard"/>
-
-<img src="./identity-life.svg?v=2" width="100%" alt="Anand Binu Arjun identity and engineering profile"/>
-
-> `BUILD → DETECT → EXPLAIN → VERIFY`
-
----
-
-## SECURITY OPERATIONS
-
-<img src="./soc-control-room.svg?v=2" width="100%" alt="Animated unified cybersecurity SOC control room and engineering workflow"/>
-
-> Development, research and experimentation are intentionally separated from production claims.
-
----
-
-## AI SECURITY CORE
-
-<img src="./ai-security-core-live.svg?v=2" width="100%" alt="Animated AI security reasoning and verification pipeline"/>
-
-<img src="./ai-security-core.svg?v=3" width="100%" alt="AI security detect correlate explain verify workflow"/>
-
-<img src="./security-philosophy.svg?v=2" width="100%" alt="Security engineering methodology"/>
-
----
-
-## HUMAN GOVERNANCE
-
-<img src="./human-governance.svg?v=1" width="100%" alt="Human governance and AI security decision model"/>
-
-## TECHNOLOGY MATRIX
-
-<img src="./language-profile.svg?v=2" width="100%" alt="Engineering technology matrix"/>
-
-**Core:** Python · React · FastAPI · Docker · PostgreSQL · Node.js · TypeScript  
-**Security:** Kali Linux · Burp Suite · Nmap · Wireshark · Volatility 3 · MITRE ATT&CK  
-**AI / Data:** PyTorch · scikit-learn · Redis · Elasticsearch · LLM tooling
-
----
-
-## FLAGSHIP SYSTEMS
-
-<img src="./project-showcase.svg?v=1" width="100%" alt="Animated flagship security systems showcase"/>
-
-## FEATURED SECURITY BUILDS
-
-| Project | Domain | Stack | Access |
-|:---|:---|:---|:---:|
-| **ShieldDesk** | AI-assisted SOC | AI · FastAPI · React · PostgreSQL | [Repo](https://github.com/Mints-ai/SHIELD-DESK) |
-| **SENTINEL-IoT** | IoT threat detection | Python · Honeypot · ML | [Repo](https://github.com/AnandBinuArjun/SENTINEL-IoT) |
-| **CTI Analysis** | Threat intelligence | Python · NLP · MITRE ATT&CK | [Repo](https://github.com/AnandBinuArjun/threat-intelligence-cti-analysis) |
-| **AI Digital Safety Assistant** | Personal security | AI · FastAPI · Android | [Repo](https://github.com/AnandBinuArjun/AI-Powered-Personal-Digital-Safety-Assistant) |
-| **TOTAL ENTITY** | Identity risk | Identity Graph · Security Analytics | [Repo](https://github.com/AnandBinuArjun/TOTAL-ENTITY) |
-| **Vulnerability Management** | Exposure management | NVD/CISA · Neo4j · Risk | — |
-| **CODEX CYBERSTRIKE** | Security orchestration | AI · MCP · Security tooling | — |
-| **Forensic Automation** | DFIR | ML · Volatility 3 · CASE | — |
-
-### Flagship systems
-
-**🛡️ ShieldDesk** — AI-assisted SOC control plane for alert normalization, investigation, blast-radius analysis, remediation planning, human governance, signed fleet dispatch and evidence/audit controls.
-
-**🛰️ SENTINEL-IoT** — IoT botnet early-warning and honeypot system that emulates vulnerable services, captures attack activity and exposes security telemetry through a dashboard/API.
-
-**🧬 CTI Analysis** — Automated CTI pipeline for IOC extraction, MITRE ATT&CK mapping, relation extraction, knowledge-graph construction and LLM-assisted intelligence analysis.
-
----
-
-## SECURITY DIGITAL TWIN
-
-<img src="./security-digital-twin.svg?v=2" width="100%" alt="Animated conceptual security digital twin"/>
-
-## SECURITY SYSTEM ARCHITECTURE
-
-<img src="./security-architecture.svg?v=3" width="100%" alt="Security system architecture pipeline"/>
-
-## SECURITY LIFECYCLE
-
-<img src="./security-lifecycle.svg?v=3" width="100%" alt="Security lifecycle from discovery through learning"/>
-
----
-
-## RESEARCH LAB
-
-<img src="./security-graph-live.svg?v=1" width="100%" alt="Animated conceptual security knowledge graph"/>
-
-<img src="./security-lab.svg?v=2" width="100%" alt="Anand Security Lab"/>
-
-<img src="./research-lab.svg?v=3" width="100%" alt="Cybersecurity research laboratory"/>
-
-<img src="./security-knowledge-graph.svg?v=3" width="100%" alt="Conceptual security intelligence graph"/>
-
----
-
-## PROOF / EVIDENCE
-
-<img src="./security-evidence-vault.svg?v=2" width="100%" alt="Animated security evidence vault"/>
-
-<img src="./proof-evidence-animated.svg?v=2" width="100%" alt="Proof and evidence security portfolio panel"/>
-
----
-
-## SECURITY TELEMETRY LOOP
-
-<img src="./security-telemetry-loop.svg?v=1" width="100%" alt="Security telemetry collection correlation prioritization and learning loop"/>
-
-## GITHUB ACTIVITY
-
-<img src="./github-stats.svg?v=2" width="100%" alt="GitHub engineering telemetry snapshot"/>
-
-### Live profile counters
-
-[![GitHub followers](https://img.shields.io/github/followers/AnandBinuArjun?style=flat-square&label=followers)](https://github.com/AnandBinuArjun?tab=followers)
-[![GitHub repositories](https://img.shields.io/badge/dynamic-GitHub%20repositories-22d3ee?style=flat-square)](https://github.com/AnandBinuArjun?tab=repositories)
-[![GitHub stars](https://img.shields.io/github/stars/AnandBinuArjun?style=flat-square&label=profile%20stars)](https://github.com/AnandBinuArjun?tab=stars)
-
-<img src="./github-telemetry.svg?v=4" width="100%" alt="GitHub activity and engineering telemetry"/>
-
-## SECURITY OPERATIONS CITY
-
-<img src="./assets/security-operations-city.svg?v=1" width="100%" alt="Animated isometric security operations city"/>
-
-## SECURITY INTELLIGENCE
-
-<img src="./assets/threat-radar.svg?v=1" width="100%" alt="Animated threat intelligence radar"/>
-
-<img src="./assets/security-knowledge-graph.svg?v=1" width="100%" alt="Animated security knowledge graph"/>
-
-<img src="./assets/attack-surface.svg?v=1" width="100%" alt="Animated attack surface map"/>
-
-<img src="./assets/ai-security-brain.svg?v=1" width="100%" alt="Animated AI security brain"/>
-
-## CONTRIBUTION CITY
-
-<img src="./profile-3d-contrib/profile-night-view.svg?v=4" width="100%" alt="GitHub 3D contribution city"/>
-
-> Generated from GitHub contribution activity by repository workflow.
-
----
-
-## PROFESSIONAL FOCUS
-
-<img src="./open-to.svg?v=3" width="100%" alt="Professional focus and collaboration panel"/>
-
-**Focus:** Cybersecurity engineering · AI security · security automation · CTI · IoT security · secure application development
-
----
-
-## TERMINAL BOOT
-
-<img src="./terminal-boot.svg?v=1" width="100%" alt="Animated security lab terminal boot sequence"/>
-
-## CONNECT
-
-<div align="center">
-
-[![GitHub](https://img.shields.io/badge/GITHUB-0d1117?style=for-the-badge&logo=github&logoColor=white)](https://github.com/AnandBinuArjun)
-[![LinkedIn](https://img.shields.io/badge/LINKEDIN-0d1117?style=for-the-badge&logo=linkedin&logoColor=0A66C2)](https://www.linkedin.com/in/anand-b-arjun)
-[![Portfolio](https://img.shields.io/badge/PORTFOLIO-0d1117?style=for-the-badge&logo=googlechrome&logoColor=22d3ee)](https://abarjun.online/)
-[![Instagram](https://img.shields.io/badge/INSTAGRAM-0d1117?style=for-the-badge&logo=instagram&logoColor=E4405F)](https://www.instagram.com/anand.barjun/)
-[![Email](https://img.shields.io/badge/EMAIL-0d1117?style=for-the-badge&logo=gmail&logoColor=EA4335)](mailto:contact@abarjun.online)
-
-<br/>
-
-[![Profile Views](https://komarev.com/ghpvc/?username=AnandBinuArjun&style=for-the-badge&color=22d3ee&label=PROFILE+VIEWS)](https://github.com/AnandBinuArjun)
-
-</div>
-
-<img src="./connect.svg?v=3" width="100%" alt="Connect with Anand Binu Arjun"/>
-
-<div align="center">
-
-### `anand@security-lab:~$ ./build-secure-systems`
-
-`Always learning. Always building.`
-
-<img src="./assets/anand-footer.svg?v=3" width="100%" alt="Anand Binu Arjun cybersecurity and software engineering footer artwork"/>
-
-</div>
+<details><summary><strong>Security toolkit and project connections</strong></summary>
+
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/expertise-dark.svg"><img loading="lazy" src="profile/cards/expertise-light.svg" width="100%" alt="Security expertise · Network security - Fortinet · Snort · VPN; Cloud security - AWS IAM · VPC; Identity - RBAC · PAM · IGA; SOC operations - Splunk · Log triage; Digital forensics - Evidence · Timelines; App security - OWASP · API security; Governance - ISO 27001 · Audits; Automation - Python · PowerShell"></picture><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img loading="lazy" src="profile/cards/stack-light.svg" width="100%" alt="Technology stack · Saved snapshot. Professional tools - Splunk, Fortinet, Snort, Linux, AWS, PowerShell. Languages - Python, TypeScript, Rust, JavaScript, CSS. Frontend - React, Next.js, Vite, Tailwind CSS, React Native. Backend - FastAPI, Node.js, Celery, WebSockets. Cloud &amp; DevOps - Docker, GitHub Actions, Terraform, Azure. Databases - SQLAlchemy, PostgreSQL, SQLite, Redis, Prisma. AI &amp; ML - NumPy, pandas, scikit-learn"></picture><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/metro-dark.svg"><img loading="lazy" src="profile/cards/metro-light.svg" width="100%" alt="Python / CloudSentinel / IdentitySentinel / ForensicNexus. FastAPI / IdentitySentinel / ForensicNexus / CyberRange. TypeScript / CyberSaathi / NadaVerse / C0DE.COMMIT"></picture><br>
+</p>
+
+</details>
+
+<details><summary><strong>Security operations and research</strong></summary>
+
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/twin-dark.svg"><img loading="lazy" src="profile/cards/twin-light.svg" width="100%" alt="Simulated digital twin of clients, gateway, identity, cloud, logs and analyst."></picture><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/command-dark.svg"><img loading="lazy" src="profile/cards/command-light.svg" width="100%" alt="Security command centre · Simulated network and event log. Endpoint joined zone A. Firewall blocked flow. Event sent to Splunk. Analyst opened case"></picture><br>
+<a href="https://github.com/anandbinuarjun/cloundsentinel/blob/main/detections/engine.py"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/detection-dark.svg"><img loading="lazy" src="profile/cards/detection-light.svg" width="100%" alt="AWS and Azure activity rules mapped to T1562.008, T1098, T1098.003 and T1530."></picture></a><br>
+<a href="https://github.com/anandbinuarjun/Cyber-RANGE-Enterprise/blob/main/docs/ATTACK_COVERAGE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/attack-dark.svg"><img loading="lazy" src="profile/cards/attack-light.svg" width="100%" alt="CyberRange Sigma rule counts by tactic. Command And Control 4, Credential Access 10, Defense Evasion 11, Discovery 2, Execution 1, Exfiltration 1, Impact 1, Lateral Movement 2, Persistence 14, Privilege Escalation 4. Fixture testing only."></picture></a><br>
+<a href="https://github.com/anandbinuarjun/tarun-repo/blob/main/results/FINAL_RESEARCH_REPORT.md"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/benchmark-dark.svg"><img loading="lazy" src="profile/cards/benchmark-light.svg" width="100%" alt="Project-reported results: IdentitySentinel, 24 tests passed, 4.62 seconds, CyberRange, 50 rule pairs, 100 labelled fixtures, AIPT-RF, 2 of 3 models ran, Synthetic smoke test. No human comparison in the published smoke report."></picture></a><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/research-dark.svg"><img loading="lazy" src="profile/cards/research-light.svg" width="100%" alt="Automated penetration testing Deep reinforcement learning My MSc dissertation explored how an agent can learn to choose its next testing step in a controlled environment."></picture><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/labs-dark.svg"><img loading="lazy" src="profile/cards/labs-light.svg" width="100%" alt="Research projects"></picture><br>
+<a href="https://github.com/anandbinuarjun/LLM-Driven-Threat-Hunting-Assistant-for-Machine"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/lab-0-dark.svg"><img loading="lazy" src="profile/cards/lab-0-light.svg" width="49%" alt="AI and security · LLM-Driven-Threat-Hunting-Assistant-for-Machine"></picture></a> <a href="https://github.com/anandbinuarjun/Cyber-RANGE-Enterprise"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/lab-1-dark.svg"><img loading="lazy" src="profile/cards/lab-1-light.svg" width="49%" alt="Cyber range · Cyber-RANGE-Enterprise"></picture></a><br>
+<a href="https://github.com/anandbinuarjun/FORENSIC-NEXUS"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/lab-2-dark.svg"><img loading="lazy" src="profile/cards/lab-2-light.svg" width="49%" alt="Digital forensics · FORENSIC-NEXUS"></picture></a> <a href="https://github.com/anandbinuarjun/cloundsentinel"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/lab-3-dark.svg"><img loading="lazy" src="profile/cards/lab-3-light.svg" width="49%" alt="Cloud security · cloundsentinel"></picture></a><br>
+<a href="https://github.com/anandbinuarjun/IdentitySentinel"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/lab-4-dark.svg"><img loading="lazy" src="profile/cards/lab-4-light.svg" width="49%" alt="Identity · IdentitySentinel"></picture></a> <a href="https://github.com/anandbinuarjun/threat-intelligence-cti-analysis"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/lab-5-dark.svg"><img loading="lazy" src="profile/cards/lab-5-light.svg" width="49%" alt="Threat intelligence · threat-intelligence-cti-analysis"></picture></a><br>
+<a href="https://github.com/anandbinuarjun/local-ai-siem"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/lab-6-dark.svg"><img loading="lazy" src="profile/cards/lab-6-light.svg" width="49%" alt="Local AI · local-ai-siem"></picture></a> <a href="https://github.com/anandbinuarjun/SENTINEL-IOT"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/lab-7-dark.svg"><img loading="lazy" src="profile/cards/lab-7-light.svg" width="49%" alt="IoT security · SENTINEL-IOT"></picture></a><br>
+</p>
+
+</details>
+
+<details><summary><strong>Career, credentials and global footprint</strong></summary>
+
+<p align="center">
+<a href="https://abarjun.online/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/terminal-dark.svg"><img loading="lazy" src="profile/cards/terminal-light.svg" width="100%" alt="Anand B Arjun · Cybersecurity | Threat Modeling | AI + Security | Network Defense Open portfolio"></picture></a><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/career-dark.svg"><img loading="lazy" src="profile/cards/career-light.svg" width="100%" alt="Mar 2024 · IT and cybersecurity management · Jun 2026 · Director of IT &amp; Cybersecurity · Jul 2026 · MSc Cybersecurity · Birmingham City University · Dec 2026 · Independent engineering · CYFRA and C0DE.COMMIT · RHCSA and RHCE"></picture><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/education-dark.svg"><img loading="lazy" src="profile/cards/education-light.svg" width="100%" alt="MSc Cybersecurity · Birmingham City University · RHCSA · Red Hat Certified · System Administrator · RHCE · Red Hat Certified · Engineer"></picture><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/map-dark.svg"><img loading="lazy" src="profile/cards/map-light.svg" width="100%" alt="India · Education and development, UK · Study and professional work, UAE · Previous professional work, USA · Project users"></picture><br>
+</p>
+
+</details>
+
+<details><summary><strong>Public activity and Contribution City</strong></summary>
+
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img loading="lazy" src="profile/cards/about-light.svg" width="100%" alt="2026-12-27 · update cybersaathi / 2026-12-26 · update Cyber-RANGE-Enterprise / 2026-12-21 · update cyfra / 2026-12-21 · update FORENSIC-NEXUS"></picture><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img loading="lazy" src="profile/cards/stats-light.svg" width="49%" alt="Public snapshot, 2026-12-27. Commits 978, PRs 25, Issues 0, Stars 89, Repos 68"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img loading="lazy" src="profile/cards/languages-light.svg" width="49%" alt="Public snapshot, 2026-12-27. Python 50%, JavaScript 13%, TypeScript 12%, HTML 8%, Jupyter Notebook 5%, Other 12%"></picture><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img loading="lazy" src="profile/cards/streak-light.svg" width="100%" alt="Public snapshot, 2026-12-27. 1000 contributions. Current streak 1 days. Longest 9 days, 8 Jul – 16 Jul"></picture><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/city-dark.svg"><img loading="lazy" src="profile/cards/city-light.svg" width="100%" alt="Public snapshot, 2026-12-27. Contribution City. Each tower represents one day. Contributions 1000, Stars 89, Forks 5, Peak day 167, Commits 978, Issues 0, PRs 25, Stars 89, Repos 68. Primary languages by repository."></picture><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/analytics-dark.svg"><img loading="lazy" src="profile/cards/analytics-light.svg" width="100%" alt="Monthly contributions 2026-01 17, 2026-02 0, 2026-03 24, 2026-04 6, 2026-05 247, 2026-06 62, 2026-07 54, 2026-08 71, 2026-09 128, 2026-10 307, 2026-11 39, 2026-12 41. Most active weekday Friday. Lifetime PR merge rate 96%"></picture><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/history-dark.svg"><img loading="lazy" src="profile/cards/history-light.svg" width="100%" alt="Repository activity: cybersaathi, Cyber-RANGE-Enterprise, cyfra, FORENSIC-NEXUS, Aegis. Technology and language history."></picture><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/awards-dark.svg"><img loading="lazy" src="profile/cards/awards-light.svg" width="100%" alt="Code architect 68 of 50 repos, Century builder 68 of 100 repos, Consistent 9 of 30 days, Dedicated 9 of 100 days, Star collector 89 of 100 stars, Contributor 10 of 10 external PRs, Polyglot 11 of 10 languages, Community 21 of 100 followers, Year in code 1000 of 2000 contributions"></picture><br>
+</p>
+
+</details>
+
+<details><summary><strong>Contribution universe</strong></summary>
+
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/time-dark.svg"><img loading="lazy" src="profile/cards/time-light.svg" width="100%" alt="Contribution time machine. 2017 1. 2018 0. 2019 1. 2020 0. 2021 0. 2022 4. 2023 3. 2024 14. 2025 177. 2026 996"></picture><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/solar-dark.svg"><img loading="lazy" src="profile/cards/solar-light.svg" width="100%" alt="Most starred repositories orbit by push recency. SENTINEL-IOT 23, RANSOMWATCH 2, LLM-Driven-Threat-Hunting-Assistant-for-Machine 2, AI-Powered-Personal-Digital-Safety-Assistant 5, threat-intelligence-cti-analysis 4, esx-to-qb-coverstion 3"></picture><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/universe-dark.svg"><img loading="lazy" src="profile/cards/universe-light.svg" width="100%" alt="Pixel galaxy and snake from daily contributions, language DNA and monthly mountains, river, forest and circuit."></picture><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/identity-dark.svg"><img loading="lazy" src="profile/cards/identity-light.svg" width="49%" alt="Abstract identity artwork without biometric data"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/garden-dark.svg"><img loading="lazy" src="profile/cards/garden-light.svg" width="49%" alt="Monthly contributions as growing plants. 17, 0, 24, 6, 247, 62, 54, 71, 128, 307, 39, 41"></picture><br>
+</p>
+
+</details>
+
+<details><summary><strong>Repository maintenance and updates</strong></summary>
+
+<p align="center">
+<a href="profile/reports/2026-12.md"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/hygiene-dark.svg"><img loading="lazy" src="profile/cards/hygiene-light.svg" width="100%" alt="Repository file checks. cloundsentinel 4/5; IdentitySentinel 4/5; Cyber-RANGE-Enterprise 5/5; FORENSIC-NEXUS 5/5; cybersaathi 1/5; NadaVerse 5/5; local-ai-siem 2/5; SENTINEL-IOT 1/5"></picture></a><br>
+<a href="profile/reports/2026-12.md"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/maintenance-dark.svg"><img loading="lazy" src="profile/cards/maintenance-light.svg" width="100%" alt="Monthly report. 67 non-archived original repositories. 46 without recent pushes."></picture></a><br>
+<a style="font-size:16px" href="profile/reports/CHANGELOG.md" >Public changelog</a></p>
+
+</details>
+
+<details><summary><strong>Monthly and annual Wrapped</strong></summary>
+
+<p align="center">
+<a href="profile/exports/month.png"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/wrapped-month-dark.svg"><img loading="lazy" src="profile/cards/wrapped-month-light.svg" width="49%" alt="2026-12 · 41 contributions · Active days 10 · New repositories 6 · Peak day 2026-12-22 · Previous year to date 8 · Net stars unavailable · Net releases unavailable"></picture></a> <a href="profile/exports/year.png"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/wrapped-year-dark.svg"><img loading="lazy" src="profile/cards/wrapped-year-light.svg" width="49%" alt="2026 · 996 contributions · Active days 103 · New repositories 29 · Peak day 2026-10-02 · Previous year to date 173 · Net stars unavailable · Net releases unavailable"></picture></a><br>
+</p>
+
+</details>
+
+<details><summary><strong>Brands, Carnatic violin and Kerala</strong></summary>
+
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/brands-dark.svg"><img loading="lazy" src="profile/cards/brands-light.svg" width="100%" alt="Projects and brands"></picture><br>
+<a href="https://abarjun.online/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/brand-0-dark.svg"><img loading="lazy" src="profile/cards/brand-0-light.svg" width="100%" alt="Anand Binu Arjun · Portfolio and contact"></picture></a><br>
+<a href="https://github.com/AnandBinuArjun/cyfra"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/brand-1-dark.svg"><img loading="lazy" src="profile/cards/brand-1-light.svg" width="49%" alt="CYFRA · Security and business software"></picture></a> <a href="https://www.instagram.com/c0de.commit/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/brand-2-dark.svg"><img loading="lazy" src="profile/cards/brand-2-light.svg" width="49%" alt="C0DE.COMMIT · Development and security"></picture></a><br>
+<a href="https://github.com/AnandBinuArjun/cybersaathi"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/brand-3-dark.svg"><img loading="lazy" src="profile/cards/brand-3-light.svg" width="49%" alt="CyberSaathi · Everyday digital safety"></picture></a> <a href="https://nadaverse.abarjun.online/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/brand-4-dark.svg"><img loading="lazy" src="profile/cards/brand-4-light.svg" width="49%" alt="NadaVerse · Carnatic music education"></picture></a><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/desk-dark.svg"><img loading="lazy" src="profile/cards/desk-light.svg" width="100%" alt="Pixel workspace with twin monitors, a violin and a sun."></picture><br>
+<a href="https://nadaverse.abarjun.online/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/violin-dark.svg"><img loading="lazy" src="profile/cards/violin-light.svg" width="100%" alt="Carnatic violin · I play the violin and build NadaVerse, a space to learn and practise Carnatic music."></picture></a><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/personal-dark.svg"><img loading="lazy" src="profile/cards/personal-light.svg" width="100%" alt="Kerala · GitHub milestones · 2026-12-27"></picture><br>
+</p>
+
+</details>
+
+<p align="center">
+<a href="https://www.instagram.com/anand.barjun/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-1-dark.svg"><img loading="lazy" src="profile/cards/link-1-light.svg" width="23%" alt="Instagram"></picture></a> <a href="https://github.com/AnandBinuArjun"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-2-dark.svg"><img loading="lazy" src="profile/cards/link-2-light.svg" width="23%" alt="GitHub"></picture></a> <a href="https://www.linkedin.com/in/anand-b-arjun"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-3-dark.svg"><img loading="lazy" src="profile/cards/link-3-light.svg" width="23%" alt="LinkedIn"></picture></a> <a href="mailto:contact@abarjun.online"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-4-dark.svg"><img loading="lazy" src="profile/cards/link-4-light.svg" width="23%" alt="Email"></picture></a><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg"><img loading="lazy" src="profile/cards/footer-light.svg" width="100%" alt="git push origin main · Everything up-to-date"></picture><br>
+</p>

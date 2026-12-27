@@ -1,0 +1,21 @@
+{
+  "name": "anand-profile",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "fetch": "node profile/fetch.mjs",
+    "render": "node profile/render.mjs",
+    "preview": "node profile/preview.mjs",
+    "test": "node --test profile/*.test.mjs && node profile/check.mjs"
+  },
+  "dependencies": {
+    "@fontsource/jetbrains-mono": "5.2.8",
+    "pdfkit": "0.17.2",
+    "saxes": "6.0.0",
+    "sharp": "0.34.5",
+    "simple-icons": "15.20.0",
+    "smol-toml": "1.4.2",
+    "subset-font": "2.4.0"
+  }
+}
