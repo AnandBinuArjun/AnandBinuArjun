@@ -2,9 +2,9 @@ import { SaxesParser } from "saxes";
 import { readFileSync, readdirSync } from "node:fs";
 import assert from "node:assert/strict";
 const files = readdirSync("profile/cards").filter((f) => f.endsWith(".svg"));
-assert.equal(files.length, 138);
+assert.equal(files.length, 154);
 const readme = readFileSync("README.md", "utf8");
-assert.equal(readme.match(/<img [^>]*alt="[^"]+"/g).length, 69);
+assert.equal(readme.match(/<img [^>]*alt="[^"]+"/g).length, 77);
 for (const file of files) {
   const svg = readFileSync("profile/cards/" + file, "utf8");
   const parser = new SaxesParser({ xmlns: true });
@@ -16,7 +16,9 @@ for (const file of files) {
     ),
   );
   parser.write(svg).close();
-  assert(!/NaN|undefined|:hover|@import/.test(svg));
+  // Base64 font bytes may contain the literal sequence "NaN".
+  const markup = svg.replace(/data:font\/woff2;base64,[A-Za-z0-9+/=]+/g, "");
+  assert(!/NaN|undefined|:hover|@import/.test(markup), file);
   assert(
     svg.includes("prefers-reduced-motion:reduce") &&
       svg.includes("data:font/woff2;base64,"),
@@ -53,3 +55,44 @@ for (const file of ["month", "year"]) {
   assert(meta.width === 1080 && meta.height === 1350);
 }
 console.log("Local links, artwork regression and Wrapped export checks passed");
+for (const file of [
+  "profile/Anand-CV.pdf",
+  "profile/exports/Project-Catalogue.pdf",
+]) {
+  const pdf = readFileSync(file).toString("latin1");
+  assert(pdf.startsWith("%PDF-") && pdf.trimEnd().endsWith("%%EOF"), file);
+}
+const matrix = JSON.parse(readFileSync("profile/matrix.json"));
+assert.equal(
+  Object.values(matrix.families).reduce((sum, n) => sum + n, 0),
+  matrix.total,
+);
+assert.equal(new Set(matrix.rows.flatMap((r) => r[2])).size, matrix.count);
+const main = readme.split("<details>")[0];
+const order = [
+  "header",
+  "summary",
+  "availability",
+  "cv",
+  "catalogue",
+  "impact",
+  "expertise",
+  "projects",
+  "project-1",
+  "project-2",
+  "project-3",
+  "project-4",
+  "stack",
+  "city",
+  "stats",
+  "languages",
+];
+assert.deepEqual(
+  [...main.matchAll(/cards\/([\w-]+)-light\.svg/g)].map((m) => m[1]),
+  order,
+);
+assert.equal((main.match(/href="profile\/[^"]+\.pdf"/g) || []).length, 2);
+assert.deepEqual(
+  [...readme.matchAll(/<summary><strong>(\d+)/g)].map((m) => +m[1]),
+  [1, 2, 3, 4, 5, 6, 7, 8, 9],
+);

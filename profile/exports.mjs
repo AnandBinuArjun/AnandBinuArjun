@@ -2,7 +2,7 @@ import PDFDocument from "pdfkit";
 import sharp from "sharp";
 import fs from "node:fs";
 import { finished } from "node:stream/promises";
-export async function exportsForProfile(c, d, m) {
+export async function exportsForProfile(c, d, m, info) {
   fs.mkdirSync("profile/exports", { recursive: true });
   const pdf = new PDFDocument({
     size: "A4",
@@ -55,24 +55,54 @@ export async function exportsForProfile(c, d, m) {
   text(44, 221, c.cv.period, 10, red);
   text(44, 245, c.cv.description[0], 11);
   text(44, 285, c.cv.description[1], 11);
-  section(351, "Technical skills");
-  c.expertise.forEach(([name, stack], i) =>
-    text(44, 382 + 13 * i, name + "  /  " + stack, 10, dark, false, {
-      width: 501,
-    }),
-  );
-  section(495, "Selected projects");
-  c.review.showcase.forEach(
-    ([area, name, repo, path, problem, decision, evidence], i) => {
-      const r = {
-        name: area + "  /  " + name,
-        url: c.links.GitHub + "/" + repo + "/blob/main/" + path,
-        description: decision,
-      };
-      text(44, 528 + i * 39, r.name, 11, red, true, { link: r.url });
-      text(44, 543 + i * 39, r.description, 10);
-    },
-  );
+  section(351, "Technical skills in public projects");
+  const { skills, ranked, detail } = info.auto;
+  skills.forEach(({ area, hits, v, url }, i) => {
+    text(
+      44,
+      382 + 13 * i,
+      area +
+        "  /  " +
+        hits.slice(0, 2).join(", ") +
+        "  /  " +
+        v.name.slice(0, 32),
+      10,
+      dark,
+      false,
+      { link: url, width: 505 },
+    );
+  });
+  if (!skills.length)
+    text(44, 390, "Project documentation unavailable for this refresh.", 10);
+  section(495, "Selected projects    /    " + (d.signalDate || d.asOf));
+  ranked.slice(0, 4).forEach(({ name, r, primary, reviewed, skills }, i) => {
+    const link = reviewed
+      ? r.url + "/blob/" + (r.oid || "HEAD") + "/" + reviewed[3]
+      : r.url;
+    text(
+      44,
+      527 + i * 35,
+      primary +
+        "  /  " +
+        name.slice(0, 28) +
+        "  /  " +
+        (r.language || "Source"),
+      11,
+      red,
+      true,
+      { link },
+    );
+    const description =
+      reviewed?.[5] ||
+      "Documented topics include " +
+        skills
+          .flatMap((s) => s.hits)
+          .slice(0, 3)
+          .join(", ") +
+        ".";
+    text(44, 541 + i * 35, description.slice(0, 90), 10);
+  });
+  text(44, 675, detail, 10, red);
   section(704, "Education and certifications");
   text(
     44,

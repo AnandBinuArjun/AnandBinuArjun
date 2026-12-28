@@ -1,3 +1,4 @@
+import { collect } from "./signals.mjs";
 import { indicators } from "./review.mjs";
 import { parse } from "smol-toml";
 
@@ -329,7 +330,13 @@ export async function scanRepository(repo, languages, token, request = fetch) {
       signal: AbortSignal.timeout(25000),
     });
     if ([403, 404, 409, 410, 451].includes(res.status)) {
-      console.warn("Optional source unavailable for " + repo.name + " (HTTP " + res.status + ")");
+      console.warn(
+        "Optional source unavailable for " +
+          repo.name +
+          " (HTTP " +
+          res.status +
+          ")",
+      );
       return null;
     }
     if (!res.ok)
@@ -351,6 +358,8 @@ export async function scanRepository(repo, languages, token, request = fetch) {
     record.files = Object.fromEntries(
       indicators.map((path) => [path, paths.has(path)]),
     );
+  record.signals = await collect(tree, get);
+  record.signals.partial ||= !!truncated;
   const manifests = [];
   for (const f of tree) {
     if (f.type !== "blob" || f.mode === "120000") continue;

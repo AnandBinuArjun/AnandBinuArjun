@@ -54,13 +54,33 @@
   ],
   "projects": [
     {
-      "name": "CyberSaathi",
-      "url": "https://github.com/AnandBinuArjun/cybersaathi",
-      "description": "Get practical guidance for staying safe online.",
-      "language": "TypeScript",
+      "name": "CloudSentinel",
+      "url": "https://github.com/AnandBinuArjun/cloundsentinel",
+      "description": "Find risky account activity across AWS CloudTrail and Azure logs.",
+      "language": "Python",
       "tags": [
-        "Privacy",
-        "Safety"
+        "AWS",
+        "Azure"
+      ]
+    },
+    {
+      "name": "IdentitySentinel",
+      "url": "https://github.com/AnandBinuArjun/IdentitySentinel",
+      "description": "Review privileged access across AD, Entra ID and AWS.",
+      "language": "Python",
+      "tags": [
+        "IAM",
+        "PAM"
+      ]
+    },
+    {
+      "name": "CyberRange",
+      "url": "https://github.com/AnandBinuArjun/Cyber-RANGE-Enterprise",
+      "description": "Test Sigma rules against expected activity and simulated threats.",
+      "language": "Python",
+      "tags": [
+        "Sigma",
+        "SOC"
       ]
     },
     {
@@ -71,27 +91,6 @@
       "tags": [
         "DFIR",
         "Evidence"
-      ]
-    },
-    {
-      "name": "IdentitySentinel",
-      "url": "https://github.com/AnandBinuArjun/IdentitySentinel",
-      "description": "Review privileged access across AD, Entra ID and AWS.",
-      "language": "Python",
-      "tags": [
-        "IAM",
-        "PAM",
-        "Zero Trust"
-      ]
-    },
-    {
-      "name": "NadaVerse",
-      "url": "https://github.com/AnandBinuArjun/NadaVerse",
-      "description": "Learn and practise Carnatic music with interactive lessons.",
-      "language": "TypeScript",
-      "tags": [
-        "Music",
-        "Education"
       ]
     }
   ],
@@ -240,7 +239,8 @@
       "https://github.com/AnandBinuArjun/FORENSIC-NEXUS",
       "https://github.com/AnandBinuArjun/IdentitySentinel",
       "https://github.com/AnandBinuArjun/NadaVerse"
-    ]
+    ],
+    "rankSecurity": true
   },
   "availability": {
     "status": "Open to cybersecurity opportunities",
@@ -418,6 +418,41 @@
         "Verify",
         "Timeline",
         "Case file"
+      ]
+    ],
+    "keywords": [
+      [
+        "cloud",
+        "aws",
+        "azure",
+        "vpc",
+        "iam",
+        "posture"
+      ],
+      [
+        "identity",
+        "credential",
+        "access",
+        "rbac",
+        "iam",
+        "entra"
+      ],
+      [
+        "siem",
+        "detection",
+        "threat",
+        "soar",
+        "intrusion",
+        "ids_",
+        "ransom"
+      ],
+      [
+        "forensic",
+        "evidence",
+        "incident",
+        "investigation",
+        "ransom",
+        "cybertrace"
       ]
     ]
   }

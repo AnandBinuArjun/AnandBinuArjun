@@ -11,6 +11,7 @@ test("public metadata, manual overrides, pin priority and safe links", () => {
   a.pinned = ["cyfra", "Aegis"];
   const cfg = structuredClone(c);
   cfg.sync.featured = ["NadaVerse"];
+  cfg.sync.rankSecurity = false;
   const selected = choose(cfg, a);
   assert.equal(selected[0].name, "NadaVerse");
   assert.equal(selected[1].name, "cyfra");
@@ -68,4 +69,17 @@ test("birthday is active only on the configured month and day, in UTC", () => {
     occasion({ ...cfg, seasonal: false }, "2027-09-11", "2017-11-22"),
     "",
   );
+});
+test("security showcase stays ahead of unrelated pins and replaces archived projects", () => {
+  const live = structuredClone(d);
+  live.pinned = ["NadaVerse"];
+  const original = choose(c, live);
+  assert.equal(original.length, 4);
+  assert(original.every((r) => r.signals?.skills.length));
+  assert(!original.some((r) => r.name === "NadaVerse"));
+  original[0].isArchived = true;
+  const next = choose(c, live);
+  assert.equal(next.length, 4);
+  assert.equal(next[0].name, original[1].name);
+  assert(!next.some((r) => r.isArchived));
 });

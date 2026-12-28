@@ -1,3 +1,4 @@
+import { refreshMatrix } from "./evidence.mjs";
 import { validateCalendar } from "./review.mjs";
 import { retry, avatar, enrich } from "./sync.mjs";
 const config = JSON.parse(
@@ -69,7 +70,7 @@ do {
     `query($username:String!,$after:String){user(login:$username){
  repositories(first:20,after:$after,ownerAffiliations:[OWNER],privacy:PUBLIC){
  nodes{id name nameWithOwner url homepageUrl description createdAt primaryLanguage{name} licenseInfo{spdxId} releases(first:20,orderBy:{field:CREATED_AT,direction:DESC}){totalCount nodes{publishedAt tagName}}
- issues(first:20,states:[CLOSED],orderBy:{field:UPDATED_AT,direction:DESC}){nodes{createdAt closedAt}} isArchived isPrivate pushedAt defaultBranchRef{target{oid}} stargazerCount forkCount isFork languages(first:50){${langFields}}} pageInfo{hasNextPage endCursor}}}}`,
+ issues(first:20,states:[CLOSED],orderBy:{field:UPDATED_AT,direction:DESC}){nodes{createdAt closedAt}} isArchived isPrivate pushedAt defaultBranchRef{target{oid ... on Commit{history(first:30){nodes{committedDate}}}}} stargazerCount forkCount isFork languages(first:50){${langFields}}} pageInfo{hasNextPage endCursor}}}}`,
     { username, after },
   );
   for (const repo of page.nodes) {
@@ -110,6 +111,9 @@ do {
       forks: repo.forkCount,
       isFork: repo.isFork,
       isArchived: repo.isArchived,
+      sampleDates: repo.defaultBranchRef?.target?.history?.nodes.map((x) =>
+        x.committedDate.slice(0, 10),
+      ),
       oid: repo.defaultBranchRef?.target?.oid,
       languages,
       releases: repo.releases.totalCount,
@@ -129,6 +133,7 @@ do {
       repo.pinned = pinned.has(repo.id);
       const record = await scanRepository(repo, languages, token, retry);
       result.repositories.at(-1).files = record.files;
+      result.repositories.at(-1).signals = record.signals;
       result.stackRecords.push(record);
     }
   }
@@ -198,6 +203,7 @@ result.prior =
 result.allPR = stats.all.issueCount;
 result.merged = stats.merged.issueCount;
 result.external = stats.external.issueCount;
+await refreshMatrix(config, result, query);
 await enrich(config, result, query, token);
 result.avatar = await avatar(config, user, dir);
 

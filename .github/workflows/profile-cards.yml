@@ -10,6 +10,7 @@ on:
       - '!profile/reports/**'
       - '!profile/exports/**'
       - '!profile/history.json'
+      - '!profile/matrix.json'
       - '!profile/Anand-CV.pdf'
       - 'package*.json'
 permissions:
@@ -32,14 +33,15 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
       - run: npm run render && npm test
-      - run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md profile/reports profile/cards profile/exports profile/history.json profile/Anand-CV.pdf
-          if ! git diff --cached --quiet; then
-            git commit -m "Refresh profile cards"
-            git push
-          fi
+      - name: Publish validated files and verify the committed output
+        run: bash profile/publish.sh
+      - name: Record refresh metrics
+        if: always()
+        run: |
+          echo "### Profile refresh" >> "$GITHUB_STEP_SUMMARY"
+          echo "Job status — ${{ job.status }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Generated SVG files — $(find profile/cards -name '*.svg' | wc -l)" >> "$GITHUB_STEP_SUMMARY"
+          echo "Total card size — $(du -sh profile/cards | cut -f1)" >> "$GITHUB_STEP_SUMMARY"
       - name: Report refresh failure
         if: failure()
         run: |

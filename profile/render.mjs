@@ -1,3 +1,4 @@
+import { evidence, documents } from "./evidence.mjs";
 import { gallery } from "./gallery.mjs";
 import { reports, validateCalendar } from "./review.mjs";
 import { brandAssets } from "./social.mjs";
@@ -37,6 +38,7 @@ const tools = selectStack(config, data.stackRecords)
 Object.assign(data, validateCalendar(data));
 const insights = analyse(data, stored, tools);
 const audit = reports(c, data, insights);
+const info = evidence(c, data, insights, audit);
 
 import { occasion } from "./metrics.mjs";
 const season = occasion(c, data.asOf, data.profile.createdAt);
@@ -334,7 +336,7 @@ for (const dark of [false, true]) {
         x < cols &&
         x % 6 < 5 &&
         parseInt(pixels[name[Math.floor(x / 6)]].slice(2 * y - 2, 2 * y), 16) &
-          (16 >> x % 6)
+          (16 >> (x % 6))
       ) {
         block(
           X,
@@ -459,7 +461,7 @@ for (const dark of [false, true]) {
             );
       });
     });
-    txt(centre, 199, name, 19, ink, 0.55 + i * 0.16, "middle");
+    txt(centre, 199, name, 21, ink, 0.55 + i * 0.16, "middle");
   });
   await save(
     "impact",
@@ -750,17 +752,32 @@ for (const dark of [false, true]) {
       events.join(". "),
   );
   title("Security expertise");
-  c.expertise.forEach(([name, tools], i) => {
+  caption("Project documentation / open evidence  +");
+  const topics = info.auto.skills;
+  if (!topics.length)
+    txt(36, 126, "No matching documentation available.", 22, muted);
+  topics.forEach(({ area: name, hits }, i) => {
+    const tools =
+      hits.slice(0, 2).join(" · ").length < 23
+        ? hits.slice(0, 2).join(" · ")
+        : hits[0];
     const x = 34 + (i % 4) * 305,
       y = 85 + Math.floor(i / 4) * 179;
     rect(x, y, 292, 166, sq[0], 10);
     sprite(iconsGrid[i], x + 46, y + 44, 6, 0.11 * i);
-    txt(x + 18, y + 106, name, 23, ink, 0.18 + i * 0.11);
+    txt(
+      x + 18,
+      y + 106,
+      name,
+      Math.min(25, 420 / name.length),
+      ink,
+      0.18 + i * 0.11,
+    );
     txt(
       x + 18,
       y + 141,
       tools,
-      Math.min(19, 410 / tools.length),
+      Math.min(22, 420 / tools.length),
       muted,
       0.26 + i * 0.11,
     );
@@ -768,8 +785,10 @@ for (const dark of [false, true]) {
   await save(
     "expertise",
     1280,
-    460,
-    "Security expertise · " + c.expertise.map((r) => r.join(" - ")).join("; "),
+    topics.length > 4 ? 460 : 278,
+    "Security expertise · " +
+      topics.map((x) => x.area + " / " + x.v.name).join("; "),
+    "profile/reports/Evidence.md",
   );
   const stackRows = selectStack(c, sample ? null : data.stackRecords);
   title("Technology stack");
@@ -780,80 +799,42 @@ for (const dark of [false, true]) {
       ? "Public repositories"
       : "Saved snapshot";
   txt(1242, 53, mode, 20, muted, 0.1, "end");
-  let y = 89;
-  let tile = 0;
-  for (const { title: heading, items } of stackRows) {
-    const pinned = heading === "Professional tools";
-    const shade = pinned ? red : ink;
-    if (y > 89) rect(36, y - 12, 1208, 1, border);
-    const labels =
-      heading === "Professional tools"
-        ? ["Professional", "tools"]
-        : heading === "Cloud & DevOps"
-          ? ["Cloud &", "DevOps"]
-          : [heading];
-    labels.forEach((s, j) =>
-      txt(38, y + 46 + j * 29, s, 25, shade, 0.025 * tile),
+  const tiles = stackRows.flatMap(({ title, items }) =>
+    items.map((name) => ({ name, pinned: title === "Professional tools" })),
+  );
+  const y = 110 + Math.ceil(tiles.length / 8) * 152;
+  tiles.forEach(({ name, pinned }, i) => {
+    const x = 36 + (i % 8) * 152,
+      Y = 92 + Math.floor(i / 8) * 152;
+    const delay = 0.06 + (1.42 * i) / tiles.length;
+    group(
+      delay,
+      () => {
+        rect(x, Y, 140, 140, sq[0], 12);
+        if (pinned) block(x + 12, Y + 12, 11, red, delay);
+        logo(name, x + 43, Y + 23, 54, pinned ? red : ink);
+        const lines =
+          name.length > 10 && name.includes(" ") ? name.split(" ") : [name];
+        lines.forEach((word, k) =>
+          txt(
+            x + 70,
+            Y + (lines.length > 1 ? 103 : 115) + k * 22,
+            word,
+            Math.min(22, 212 / word.length),
+            ink,
+            delay,
+            "middle",
+          ),
+        );
+      },
+      "flip",
     );
-    txt(
-      38,
-      y + (labels.length === 2 ? 103 : 81),
-      pinned
-        ? "Pinned"
-        : items.length + (items.length === 1 ? " tool" : " tools"),
-      18,
-      muted,
-      0.025 * tile,
-    );
-    for (let i = 0; i < items.length; i++) {
-      const name = items[i],
-        x = 238 + (i % 8) * 127,
-        Y = y + Math.floor(i / 8) * 127;
-      const delay =
-        0.1 +
-        (1.4 * tile++) / Math.max(1, c.dynamicStack?.maxTechnologies || 32);
-      group(
-        delay,
-        () => {
-          rect(x, Y, 116, 116, sq[0], 11);
-          logo(name, x + 36, Y + 18, 44, red);
-          const words =
-            name.length > 10 && name.includes(" ") ? name.split(" ") : [name];
-          words.forEach((s, k) =>
-            txt(
-              x + 58,
-              Y + (words.length === 1 ? 95 : 85) + k * 19,
-              s,
-              Math.min(18, 168 / s.length),
-              ink,
-              delay,
-              "middle",
-            ),
-          );
-        },
-        "flip",
-      );
-    }
-    // Subtle contribution-grid texture extends shorter category rows.
-    const tail = items.length % 8;
-    if (tail) {
-      const top = y + Math.floor(items.length / 8) * 127;
-      for (let col = tail; col < 8; col++) {
-        for (let j = 0; j < 25; j++) {
-          const step = (col - tail) * 5 + (j % 5);
-          const x = 238 + col * 127 + (j % 5) * 25;
-          const Y = top + Math.floor(j / 5) * 25;
-          if (rand(j + col * 95 + tile) > (step / ((8 - tail) * 5)) * 0.92)
-            rect(x, Y, 15, 15, sq[0], 3, ' opacity=".55"');
-        }
-      }
-    }
-    y += 127 * Math.ceil(items.length / 8) + 12;
+  });
+  if (tiles.some((t) => t.pinned)) {
+    block(695, 37, 14, red, 0.1);
+    txt(724, 53, "Pinned tools", 21, muted);
   }
-  if (!stackRows.length) {
-    txt(38, 118, "No matching technologies", 22, muted);
-    y = 147;
-  }
+  if (!tiles.length) txt(36, 96, "No matching technologies", 21, muted);
   await save(
     "stack",
     1280,
@@ -863,20 +844,15 @@ for (const dark of [false, true]) {
       ". " +
       stackRows.map((r) => r.title + " - " + r.items.join(", ")).join(". "),
   );
-  title("Selected projects");
-  txt(
-    788,
-    52,
-    "26 weeks / " + (data.partial ? "last push" : "recent commits"),
-    18,
-    muted,
-    0.1,
-    "end",
+  title("Featured cybersecurity projects");
+  txt(1240, 54, "Project details  +", 23, red, 0.1, "end");
+  await save(
+    "projects",
+    1280,
+    86,
+    "Featured cybersecurity projects and detailed GitHub metrics",
+    "profile/reports/Projects.md",
   );
-  range(18).forEach((i) =>
-    block(818 + i * 24, 33, 18, sq[Math.floor(i / 4)], i * 0.055),
-  );
-  await save("projects", 1280, 86, "Selected projects");
   for (const [i, p] of c.projects.entries()) {
     const fit = (s, n) => (s.length > n ? s.slice(0, n - 3) + "..." : s);
     const mark = createHash("sha256").update(p.name).digest();
@@ -911,39 +887,27 @@ for (const dark of [false, true]) {
     txt(592, 61, "↗", 29, red, 0.12, "end");
     const lines = [""];
     for (const word of p.description.split(" ")) {
-      if (lines.at(-1).length + word.length > 40 && lines.at(-1))
+      if (lines.at(-1).length + word.length > 37 && lines.at(-1))
         lines.push("");
       lines[lines.length - 1] += word + " ";
     }
     lines
       .slice(0, 3)
       .forEach((line, j) =>
-        txt(36, 118 + j * 29, fit(line.trim(), 40), 22, muted, 0.16 + j * 0.11),
+        txt(36, 118 + j * 29, fit(line.trim(), 37), 24, muted, 0.16 + j * 0.11),
       );
-    const mix = percentages(p.languages || {});
-    let x = 36;
-    for (const [k, { p: percent }] of mix.entries()) {
-      const w = (558 * percent) / 100;
-      if (w > 2) rect(x, 198, w - 2, 9, palette[k], 2, anim(0.3 + k * 0.07));
-      x += w;
-    }
-    if (!mix.length) rect(36, 198, 558, 2, border);
+    const tags = [p.language, ...p.tags].filter(Boolean).join("  /  ");
+    txt(36, 214, fit(tags, 40), 22, red, 0.35);
+    rect(36, 239, 558, 2, border);
     txt(
       36,
-      242,
-      fit(
-        mix.length
-          ? mix
-              .slice(0, 3)
-              .map((x) => x.name + " " + x.p + "%")
-              .join("  ")
-          : [p.language, ...p.tags].join(" / "),
-        46,
-      ),
-      20,
-      red,
-      0.38,
+      282,
+      "Updated " + (p.pushedAt?.slice(0, 10) || "—"),
+      21,
+      muted,
+      0.45,
     );
+    txt(594, 282, "View repository +", 21, ink, 0.45, "end");
     const rows = [
       ["Stars", p.stars],
       ["Forks", p.forks],
@@ -954,46 +918,10 @@ for (const dark of [false, true]) {
       data.partial ? ["Revision", p.oid?.slice(0, 7)] : ["CI", p.ci],
       ["Licence", p.license === "NOASSERTION" ? null : p.license],
     ];
-    rows.forEach(([key, v], j) => {
-      const X = 36 + 188 * (j % 3),
-        Y = 288 + Math.floor(j / 3) * 69;
-      txt(X, Y, key, 18, muted, 0.42 + j * 0.06);
-      txt(X, Y + 27, fit(clean(v ?? "") || "—", 14), 20, ink, 0.54 + j * 0.06);
-    });
-    rect(36, 405, 558, 1, border);
-    txt(36, 444, "Push " + (p.pushedAt?.slice(0, 10) || "—"), 19, muted, 0.8);
-    txt(594, 444, "Site " + (p.site || "—"), 19, muted, 0.82, "end");
-    const trail = range(26).map(
-      (j) =>
-        (p.commits || []).filter(
-          (day) =>
-            Math.floor(
-              (Date.parse(data.asOf) - Date.parse(day)) / 604800000,
-            ) ===
-            25 - j,
-        ).length,
-    );
-    if (!p.commits?.length && p.pushedAt) {
-      const idx =
-        25 -
-        Math.floor(
-          (Date.parse(data.asOf) - Date.parse(p.pushedAt)) / 604800000,
-        );
-      if (idx >= 0 && idx < 26) trail[idx] = 1;
-    }
-    trail.forEach((n, j) =>
-      block(
-        36 + j * 21.5,
-        470,
-        17,
-        n ? sq[1 + Math.ceil((3 * n) / Math.max(...trail))] : sq[0],
-        0.6 + j * 0.035,
-      ),
-    );
     await save(
       "project-" + (i + 1),
       630,
-      512,
+      316,
       [
         p.name,
         p.description,
@@ -1194,7 +1122,7 @@ for (const dark of [false, true]) {
     const x = 179 + (week - row) * 20,
       y = 213 + depth * 9;
     const fraction = count / peak,
-      h = 4 + Math.round(94 * fraction ** 1.12);
+      h = 4 + Math.round(107 * fraction ** 0.72);
     const [roof, left, right] =
       faces[count ? Math.ceil(4 * Math.sqrt(fraction)) : 0];
     group(
@@ -1204,6 +1132,11 @@ for (const dark of [false, true]) {
         shape("M-19 0L0 8.5v" + h + "l-19 -8.5Z", left);
         shape("M19 0L0 8.5v" + h + "l19 -8.5Z", right);
         shape("M0 -8.5L19 0L0 8.5L-19 0Z", roof);
+        if (h > 21)
+          for (let level = 9; level < h - 6; level += 10) {
+            for (let w = 0; w < 2; w++)
+              rect(4 + w * 7, level + 3 - w * 3, 4, 4, roof, 0);
+          }
         body += "</g>";
       },
       "pop",
@@ -1501,6 +1434,7 @@ for (const dark of [false, true]) {
     c,
     d: data,
     a: audit,
+    info,
     read,
     txt,
     rect,
@@ -1526,14 +1460,29 @@ for (const dark of [false, true]) {
   txt(78, 55, avail.status, 30);
   txt(36, 110, avail.roles, 24, muted, 0.25);
   txt(1240, 53, avail.location, 21, muted, 0.32, "end");
-  txt(1240, 110, "Download CV  +", 24, red, 0.45, "end");
+  txt(1240, 110, "Email me  +", 25, red, 0.45, "end");
   await save(
     "availability",
     1280,
     150,
-    [avail.status, avail.roles, avail.location, "Download CV"].join(" · "),
-    avail.cv,
+    [avail.status, avail.roles, avail.location, "Email me"].join(" · "),
+    c.links.Email,
   );
+  for (const [id, label, file] of [
+    ["cv", "Download CV", avail.cv],
+    ["catalogue", "Project catalogue", "profile/exports/Project-Catalogue.pdf"],
+  ]) {
+    const icon =
+      id === "cv" ? [30, 18, 18, 30, 30, 30, 30] : [31, 17, 31, 0, 31, 17, 31];
+    icon.forEach((row, i) => {
+      for (let j = 0; j < 5; j++)
+        if (row & (16 >> j))
+          block(36 + j * 7, 28 + i * 7, 6, red, 0.065 * (j + i));
+    });
+    txt(98, 64, label, 30, ink, 0.18);
+    txt(592, 62, "PDF", 23, red, 0.3, "end");
+    await save(id, 630, 104, label + " (PDF)", file);
+  }
 
   title("Career timeline");
   c.career.forEach(([when, what], i) => {
@@ -2206,57 +2155,76 @@ const groups = [
       "header",
       "summary",
       "availability",
+      "cv",
+      "catalogue",
       "impact",
+      "expertise",
       "projects",
       "project-1",
       "project-2",
       "project-3",
       "project-4",
-    ],
-  ],
-  [
-    "Engineering case studies and architecture",
-    ["graph", "case-0", "case-1", "case-2", "case-3", "design", "tree"],
-  ],
-  ["Security toolkit and project connections", ["expertise", "stack", "metro"]],
-  [
-    "Security operations and research",
-    [
-      "twin",
-      "command",
-      "detection",
-      "attack",
-      "benchmark",
-      "research",
-      "labs",
-      ...c.labs.map((_, i) => "lab-" + i),
-    ],
-  ],
-  [
-    "Career, credentials and global footprint",
-    ["terminal", "career", "education", "map"],
-  ],
-  [
-    "Public activity and Contribution City",
-    [
-      "about",
+      "stack",
+      "city",
       "stats",
       "languages",
-      "streak",
-      "city",
-      "analytics",
-      "history",
-      "awards",
+    ],
+  ],
+  ["01  ·  Security operations centre", ["room", "twin", "command"]],
+  [
+    "02  ·  MITRE ATT&CK and detection engineering",
+    ["detection", "attack", "rules"],
+  ],
+  [
+    "03  ·  Case studies and architecture",
+    [
+      "roles",
+      "case-0",
+      "case-1",
+      "case-2",
+      "case-3",
+      "design",
+      "graph",
+      "tree",
     ],
   ],
   [
-    "Contribution universe",
-    ["time", "solar", "universe", "identity", "garden"],
+    "04  ·  Repository maintenance and security",
+    ["posture", "hygiene", "maintenance", "about"],
   ],
-  ["Repository maintenance and updates", ["hygiene", "maintenance"]],
-  ["Monthly and annual Wrapped", ["wrapped-month", "wrapped-year"]],
   [
-    "Brands, Carnatic violin and Kerala",
+    "05  ·  Education, certifications and research",
+    [
+      "education",
+      "career",
+      "research",
+      "benchmark",
+      "labs",
+      ...c.labs.map((_, i) => "lab-" + i),
+      "map",
+      "terminal",
+    ],
+  ],
+  [
+    "06  ·  Project momentum and technology evolution",
+    ["momentum", "evolution", "metro", "history"],
+  ],
+  [
+    "07  ·  Contribution universe and achievements",
+    [
+      "streak",
+      "awards",
+      "analytics",
+      "time",
+      "solar",
+      "universe",
+      "identity",
+      "garden",
+    ],
+  ],
+  ["08  ·  Monthly and annual Wrapped", ["wrapped-month", "wrapped-year"]],
+  [
+    "09  ·  Brands, Carnatic violin and Kerala",
     [
       "brands",
       ...c.brands.map((_, i) => "brand-" + i),
@@ -2267,6 +2235,45 @@ const groups = [
   ],
   ["", ["link-1", "link-2", "link-3", "link-4", "footer"]],
 ];
+const field = (v) => String(v ?? "—").replace(/[<>|`\[\]\r\n]/g, " ");
+const detail = c.projects.map((p) =>
+  [
+    "## " + field(p.name),
+    p.url,
+    field(p.description),
+    "| Metric | Value |\n| --- | --- |\n" +
+      Object.entries({
+        Language: p.language,
+        Topics: p.tags.join(", "),
+        Stars: p.stars,
+        Forks: p.forks,
+        "Open issues": p.issues,
+        Created: p.createdAt?.slice(0, 10),
+        "Last push": p.pushedAt?.slice(0, 10),
+        "Latest release": p.release,
+        CI: p.ci,
+        Licence: p.license,
+        Revision: p.oid?.slice(0, 7),
+        Website: p.site,
+        "Language bytes":
+          Object.entries(p.languages || {})
+            .map(([n, v]) => n + " " + v)
+            .join(", ") || null,
+      })
+        .map(([k, v]) => "| " + k + " | " + field(v) + " |")
+        .join("\n"),
+  ].join("\n\n"),
+);
+fs.writeFileSync(
+  "profile/reports/Projects.md",
+  [
+    "# Featured projects",
+    "Public repository data through " +
+      data.asOf +
+      ". A dash means unavailable.",
+    ...detail,
+  ].join("\n\n") + "\n",
+);
 function markup(theme) {
   const preview = !!theme;
   const map = new Map(cards.map((c) => [c.id, c]));
@@ -2313,7 +2320,7 @@ function markup(theme) {
           return item + (end ? "<br>\n" : " ");
         })
         .join("");
-      const extras = heading.startsWith("Repository maintenance")
+      const extras = heading.includes("Repository maintenance")
         ? '<a style="font-size:16px" href="' +
           (preview ? "download:" : "") +
           'profile/reports/CHANGELOG.md" ' +
@@ -2331,14 +2338,20 @@ function markup(theme) {
     })
     .join("");
 }
-await exportsForProfile(config, data, insights);
+await exportsForProfile(
+  { ...c, fullName: config.fullName },
+  data,
+  insights,
+  info,
+);
+await documents({ ...c, fullName: config.fullName }, data, info);
 await brandAssets(c, data, insights);
 fs.writeFileSync("README.md", markup());
 const html =
   '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' +
   esc(c.name) +
-  ' | GitHub preview</title><style>body,p{margin:0}body{font:16px system-ui;background:#0d1117}nav{position:sticky;top:0;background:#161b22;padding:15px;text-align:center;z-index:5}nav a{color:white;margin:16px}section{padding:20px 10px;scroll-margin-top:50px}#light{background:white;color:#261215}#dark{background:#0d1117;color:white}main{max-width:896px;margin:auto}p{font-size:0}img{vertical-align:top;margin-bottom:10px}img[width="49%"]{margin-inline:.45%}img[width="23%"]{margin-inline:1%}summary{padding:16px 4px;cursor:pointer}details{border-top:1px solid #8885}details:last-of-type{margin-bottom:15px}p>a[href^="https"]:not(:has(picture)){font-size:16px;color:inherit}@media(max-width:600px){img[width="49%"]{width:100%;margin-inline:0}img[width="23%"]{width:48%}summary{font-size:14px}img{margin-bottom:6px}}</style><nav><a href="#light">Light</a><a href="#dark">Dark</a></nav>' +
-  ["light", "dark"]
+  ' | GitHub preview</title><style>body,p{margin:0}body{font:16px system-ui;background:#0d1117}nav{position:sticky;top:0;background:#161b22;padding:15px;text-align:center;z-index:5}nav a{color:white;margin:16px}section{padding:20px 10px;scroll-margin-top:50px}#light{background:white;color:#261215}#dark{background:#0d1117;color:white}main{max-width:896px;margin:auto}p{font-size:0}p>a:has(picture){display:inline-block;vertical-align:top;width:100%}p>a:has(img[width="49%"]){width:49%;margin-inline:.45%}p>a:has(img[width="23%"]){width:23%;margin-inline:1%}p>a picture img[width]{width:100%;margin-inline:0}img{vertical-align:top;margin-bottom:14px}img[width="49%"]{margin-inline:.45%}img[width="23%"]{margin-inline:1%}summary{padding:18px 6px;cursor:pointer}details{border-top:1px solid #8885}details:last-of-type{margin-bottom:20px}summary:hover{background:#8881}details p{padding-top:4px}details[open] summary{color:#d33}nav a{font-weight:600;text-decoration:none}nav a:hover{text-decoration:underline}p>a[href^="https"]:not(:has(picture)){font-size:16px;color:inherit}@media(max-width:600px){p>a:has(img[width="49%"]){width:100%;margin-inline:0}p>a:has(img[width="23%"]){width:48%}img[width="49%"]{width:100%;margin-inline:0}img[width="23%"]{width:48%}summary{font-size:14px}img{margin-bottom:9px}nav a{margin:8px}summary{line-height:1.5}}</style><nav><a href="#dark">Dark preview</a><a href="#light">Light preview</a></nav>' +
+  ["dark", "light"]
     .map(
       (t) => '<section id="' + t + '"><main>' + markup(t) + "</main></section>",
     )

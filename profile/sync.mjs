@@ -1,3 +1,4 @@
+import { ranking } from "./signals.mjs";
 import snapshot from "./snapshot.json" with { type: "json" };
 import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
@@ -61,6 +62,9 @@ export function choose(config, d) {
   }
   const names = [
     ...config.sync.featured,
+    ...(config.sync.rankSecurity
+      ? ranking(config, d).map((v) => v.r.name)
+      : []),
     ...(config.sync.pins ? d.pinned || [] : []),
     ...config.projects.map((p) => p.url.split("/").pop()),
     ...eligible.map((r) => r.name),
