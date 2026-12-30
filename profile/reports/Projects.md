@@ -1,6 +1,6 @@
 # Featured projects
 
-Public repository data through 2026-12-29. A dash means unavailable.
+Public repository data through 2026-12-30. A dash means unavailable.
 
 ## CyberRange
 
