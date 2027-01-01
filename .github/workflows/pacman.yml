@@ -9,7 +9,7 @@ on:
 
 concurrency:
   group: profile-pacman-output
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   generate:
@@ -33,7 +33,7 @@ jobs:
           done
 
       - name: Publish pacman assets
-        uses: crazy-max/ghaction-github-pages@c0d7ff0487ee0415efb7f32dab10ea880330b1dd # v3.1.0
+        uses: crazy-max/ghaction-github-pages@80cf0dddcbee30a0e5f9da6af0402c3aef8d1856 # v5.1.0
         with:
           target_branch: pacman-output
           build_dir: dist
