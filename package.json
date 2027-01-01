@@ -10,12 +10,12 @@
     "test": "node --test profile/*.test.mjs && node profile/check.mjs"
   },
   "dependencies": {
-    "@fontsource/jetbrains-mono": "5.2.8",
-    "pdfkit": "0.17.2",
+    "@fontsource/jetbrains-mono": "6.0.1",
+    "pdfkit": "0.21.0",
     "saxes": "6.0.0",
     "sharp": "0.35.6",
-    "simple-icons": "15.20.0",
+    "simple-icons": "16.42.0",
     "smol-toml": "1.9.1",
-    "subset-font": "2.4.0"
+    "subset-font": "2.10.0"
   }
 }
