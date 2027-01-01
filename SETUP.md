@@ -77,3 +77,12 @@ The workflow runs validation before publication and checks the committed output 
 The local preview combines repository metadata from 27 December with documentation checked on 28 December 2026 for 12 public repositories. The authenticated job scans eligible repository trees and reads up to 64 selected small documentation and rule files per project. The evaluator recognises standard Sigma IDs, named YARA declarations and CloudSentinel definition pairs. The dated CyberRange matrix takes precedence over its individual Sigma files. Rules are counted per repository and type. Technique IDs are counted once across all sources. Absent sources and unrecognised formats can lower counts. The scanner never executes downloaded code.
 
 The security topics come from documented terms. Technology connections can also use repository languages and supported dependencies. The report links to sources. These matches do not certify skills. Manual employment, qualifications and reviewed project statements remain under your control. Ranking considers recent public activity, documentation, maintenance files, rule definitions, pins and reviewed evidence. One project per primary area is shown first. Set sync.rankSecurity to false for manual priority.
+
+
+## CI and security maintenance
+
+Pull requests run a read-only CI workflow that installs the exact npm lockfile, runs the full test and generated-output checks, audits npm advisories at high severity, and compiles the Python scripts. The profile publishing workflows use a shared non-cancelling concurrency group so two main-branch publishers cannot overwrite each other. Keep write permissions limited to the publishing job.
+
+Python animation dependencies are pinned in `requirements/profile-motion.txt` and `requirements/security-ui-motion.txt`. Update those pins deliberately and validate generated GIFs before merging. Third-party GitHub Actions should use full commit-SHA references; update the SHA only after verifying the intended release.
+
+Review `SECURITY.md` before reporting or handling vulnerabilities. The repository currently has no license; choose and add one only after deciding the reuse terms. The CV PDF is publicly accessible from this repository, so review its contents and metadata before publishing changes.
