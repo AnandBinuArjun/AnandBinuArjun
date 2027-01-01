@@ -322,6 +322,7 @@ export async function scanRepository(
   token,
   request = fetch,
   options = {},
+  graphql,
 ) {
   const record = evidence(repo, languages);
   const sha = repo.defaultBranchRef?.target?.oid;
@@ -330,6 +331,26 @@ export async function scanRepository(
   const maxFiles = Math.min(64, Math.max(1, options.maxFilesPerRepository ?? 6));
   const maxManifests = Math.min(16, Math.max(1, options.maxManifestsPerRepository ?? 2));
   async function get(path) {
+    const blobMatch = path.match(/^blobs\\/(.+)$/);
+    if (blobMatch && graphql) {
+      const file = bySha.get(blobMatch[1]);
+      if (!file) return null;
+      const [owner, name] = repo.nameWithOwner.split("/");
+      const data = await graphql(
+        `query($owner:String!,$name:String!,$expression:String!){
+          repository(owner:$owner,name:$name){
+            object(expression:$expression){... on Blob{text isBinary}}
+          }
+        }`,
+        { owner, name, expression: "HEAD:" + file.path },
+      );
+      const blob = data.repository?.object;
+      if (!blob || blob.isBinary || typeof blob.text !== "string") return null;
+      return {
+        encoding: "base64",
+        content: Buffer.from(blob.text, "utf8").toString("base64"),
+      };
+    }
     const res = await request(base + path, {
       headers: {
         Authorization: "Bearer " + token,
@@ -356,6 +377,9 @@ export async function scanRepository(
   const listing = await get("trees/" + sha + "?recursive=1");
   if (!listing) return record;
   const { tree, truncated } = listing;
+  const bySha = new Map(
+    tree.filter((f) => f.type === "blob").map((f) => [f.sha, f]),
+  );
   if (truncated) console.warn("Partial tree: " + repo.name);
   const paths = new Set(
     tree
