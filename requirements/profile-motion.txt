@@ -1,0 +1,2 @@
+# Pinned direct dependency for the profile-motion renderer.
+Pillow==11.3.0

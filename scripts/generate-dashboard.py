@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Generate the committed public GitHub security dashboard SVG.
 import html
 import json
 import os

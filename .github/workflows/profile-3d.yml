@@ -4,33 +4,52 @@ on:
   schedule:
     - cron: "0 2 * * *"
   workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/profile-3d.yml"
+      - "scripts/generate-dashboard.py"
 
 concurrency:
-  group: profile-3d-main
-  cancel-in-progress: true
+  group: ${{ github.ref == 'refs/heads/main' && 'profile-main-publisher' || format('{0}-{1}', github.ref, github.workflow) }}
+  cancel-in-progress: false
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   build:
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     name: Generate profile dashboard and real 3D contribution city
 
     steps:
       - name: Checkout profile repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Generate live developer dashboard
         env:
           USERNAME: ${{ github.repository_owner }}
         run: python3 scripts/generate-dashboard.py
 
+      # The dashboard is a committed public profile asset alongside the 3D view.
+      - name: Validate live dashboard SVG
+        run: |
+          set -euo pipefail
+          test -s security-dashboard.svg
+          grep -q "<svg" security-dashboard.svg
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          ET.parse("security-dashboard.svg")
+          print("security-dashboard.svg: valid XML/SVG")
+          PY
+
       - name: Remove stale contribution fallback
         run: rm -f profile-3d-contrib/profile-night-view.svg
 
       - name: Generate real 3D contribution profile
-        uses: yoshi389111/github-profile-3d-contrib@0.7.1
+        uses: yoshi389111/github-profile-3d-contrib@7d95e7d4cdc028dd1e1cbd957d65f35efb12ae39 # v0.9.3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           USERNAME: ${{ github.repository_owner }}
@@ -68,10 +87,12 @@ jobs:
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
-          git add -A .
+          git add README.md profile-3d-contrib/ security-dashboard.svg
           if git diff --cached --quiet; then
             echo "No generated changes."
           else
             git commit -m "chore: refresh profile dashboard and 3D contribution profile"
-            git push
+            git fetch origin "refs/heads/${GITHUB_REF_NAME}:refs/remotes/origin/${GITHUB_REF_NAME}"
+            git rebase "refs/remotes/origin/${GITHUB_REF_NAME}"
+            git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
           fi

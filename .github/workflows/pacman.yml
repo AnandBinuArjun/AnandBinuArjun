@@ -9,7 +9,7 @@ on:
 
 concurrency:
   group: profile-pacman-output
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   generate:
@@ -19,7 +19,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Generate pacman contribution graph
-        uses: abozanona/pacman-contribution-graph@main
+        uses: abozanona/pacman-contribution-graph@bc7765a57df09cd9ad4fafa082319d91fbc6bd68 # main
         with:
           github_user_name: ${{ github.repository_owner }}
 
@@ -33,7 +33,7 @@ jobs:
           done
 
       - name: Publish pacman assets
-        uses: crazy-max/ghaction-github-pages@v3.1.0
+        uses: crazy-max/ghaction-github-pages@80cf0dddcbee30a0e5f9da6af0402c3aef8d1856 # v5.1.0
         with:
           target_branch: pacman-output
           build_dir: dist

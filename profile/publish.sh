@@ -6,9 +6,15 @@ git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 git add README.md profile/reports profile/cards profile/exports profile/history.json profile/matrix.json profile/Anand-CV.pdf
 if git diff --cached --quiet; then exit 0; fi
 git commit -m "Refresh profile cards"
-candidate=$(git rev-parse HEAD)
 branch=$(git branch --show-current)
 test -n "$branch"
+git fetch origin "refs/heads/$branch:refs/remotes/origin/$branch"
+if ! git rebase "refs/remotes/origin/$branch"; then
+  git rebase --abort || true
+  echo "::error::Generated profile commit conflicts with newer branch changes; refusing to overwrite them."
+  exit 1
+fi
+candidate=$(git rev-parse HEAD)
 git push origin "HEAD:refs/heads/$branch"
 # Inspect the committed output in isolation. No untracked cache or build files.
 verify=$(mktemp -d)
