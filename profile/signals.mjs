@@ -111,7 +111,7 @@ export function signals(files) {
   }
   return { skills, tech, rules, readme, paths: Object.keys(files) };
 }
-export async function collect(tree, get) {
+export async function collect(tree, get, maxFiles = 24) {
   const files = {};
   const items = tree.filter(
     (f) =>
@@ -133,7 +133,7 @@ export async function collect(tree, get) {
       Number(/\.(ya?ml|yara?)$/i.test(a.path)) -
       Number(/\.(ya?ml|yara?)$/i.test(b.path)),
   );
-  for (const f of items.slice(0, 64)) {
+  for (const f of items.slice(0, Math.max(0, Math.min(64, maxFiles)))) {
     const b = await get("blobs/" + f.sha);
     if (b?.encoding === "base64")
       files[f.path] = Buffer.from(b.content, "base64").toString("utf8");
