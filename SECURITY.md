@@ -1,5 +1,7 @@
 # Security Policy
 
+Last reviewed: 2027-01-01.
+
 ## Reporting a vulnerability
 
 Please do not publish vulnerability details in a public issue or pull request.
