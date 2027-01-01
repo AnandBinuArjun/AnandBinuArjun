@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "@fontsource/jetbrains-mono": "5.2.8",
-    "pdfkit": "0.17.2",
+    "pdfkit": "0.21.0",
     "saxes": "6.0.0",
     "sharp": "0.35.6",
     "simple-icons": "15.20.0",
