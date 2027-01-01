@@ -6,12 +6,17 @@ import os
 import urllib.request
 
 USERNAME = os.environ.get("USERNAME", "AnandBinuArjun")
+TOKEN = os.environ.get("GITHUB_TOKEN")
 OUT = "security-dashboard.svg"
 
 def get_json(url):
     req = urllib.request.Request(
         url,
-        headers={"Accept": "application/vnd.github+json", "User-Agent": "github-profile-dashboard"},
+        headers={
+            "Accept": "application/vnd.github+json",
+            "User-Agent": "github-profile-dashboard",
+            **({"Authorization": f"Bearer {TOKEN}"} if TOKEN else {}),
+        },
     )
     with urllib.request.urlopen(req, timeout=20) as response:
         return json.load(response)
