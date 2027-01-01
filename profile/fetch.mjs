@@ -138,7 +138,7 @@ do {
     });
     if (include) {
       repo.pinned = pinned.has(repo.id);
-      const record = await scanRepository(repo, languages, token, retry, dynamicStack);
+      const record = await scanRepository(repo, languages, token, retry, dynamicStack, query);
       result.repositories.at(-1).files = record.files;
       result.repositories.at(-1).signals = record.signals;
       result.stackRecords.push(record);
