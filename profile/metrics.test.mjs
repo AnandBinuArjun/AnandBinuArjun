@@ -69,3 +69,25 @@ test("weekly new-repository count excludes pre-window and future creation dates"
   );
   assert.equal(result.weekly.created, 1);
 });
+
+test("weekly new-repository count excludes dates outside the seven-day window", () => {
+  const result = analyse(
+    fixture({
+      days: [
+        ["2026-12-26", 1],
+        ["2026-12-27", 0],
+        ["2026-12-28", 1],
+        ["2026-12-29", 0],
+        ["2026-12-30", 1],
+        ["2026-12-31", 1],
+        ["2027-01-01", 1],
+      ],
+      repositories: [
+        { isFork: false, createdAt: "2026-12-25" },
+        { isFork: false, createdAt: "2026-12-29" },
+        { isFork: false, createdAt: "2027-01-02" },
+      ],
+    }),
+  );
+  assert.equal(result.weekly.created, 1);
+});
