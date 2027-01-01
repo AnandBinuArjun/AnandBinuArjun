@@ -378,6 +378,7 @@ export async function scanRepository(
       a.path.split("/").length - b.path.split("/").length ||
       a.path.localeCompare(b.path),
   );
+  if (manifests.length > maxManifests) record.signals.partial = true;
   if (manifests.length > maxManifests)
     console.warn("Manifest limit reached for " + repo.name);
   for (const f of manifests.slice(0, maxManifests)) {
