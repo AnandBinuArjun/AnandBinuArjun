@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Push generated assets without overwriting concurrent publishers.
+# Workflows check out the current branch head before rendering, then retry stale pushes.
 set -euo pipefail
 branch="${GITHUB_REF_NAME:-$(git branch --show-current)}"
 test -n "$branch"
