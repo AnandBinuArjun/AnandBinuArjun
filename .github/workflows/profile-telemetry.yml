@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.ref == 'refs/heads/main' && 'profile-main-publisher' || format('{0}-{1}', github.ref, github.workflow) }}
+  group: ${{ format('{0}-{1}', github.ref, github.workflow) }}
   cancel-in-progress: false
 
 jobs:
@@ -62,6 +62,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add github-stats.svg
           git diff --cached --quiet || git commit -m "chore: refresh GitHub profile telemetry"
-          git fetch origin "refs/heads/${GITHUB_REF_NAME}:refs/remotes/origin/${GITHUB_REF_NAME}"
-          git rebase "refs/remotes/origin/${GITHUB_REF_NAME}"
-          git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
+          bash profile/push-generated.sh
