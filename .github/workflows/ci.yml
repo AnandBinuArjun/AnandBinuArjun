@@ -45,3 +45,6 @@ jobs:
 
       - name: Compile Python scripts
         run: python3 -m compileall -q scripts
+
+      - name: Check publisher shell scripts
+        run: bash -n profile/push-generated.sh profile/publish.sh
