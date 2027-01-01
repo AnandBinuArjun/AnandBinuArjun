@@ -1,0 +1,53 @@
+name: One-time dependency remediation
+
+on:
+  push:
+    branches:
+      - chore/repository-audit-hardening
+    paths:
+      - ".github/workflows/dependency-refresh.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout remediation branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Upgrade vulnerable direct dependencies
+        run: npm install --save-exact sharp@0.35.6 smol-toml@1.9.1
+
+      - name: Apply compatible transitive fixes
+        run: npm audit fix
+
+      - name: Run tests
+        run: npm test
+
+      - name: Require a clean high-severity audit
+        run: npm audit --audit-level=high
+
+      - name: Commit lockfile and remove this one-time workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.json package-lock.json
+          git rm .github/workflows/dependency-refresh.yml
+          if git diff --cached --quiet; then
+            echo "No dependency changes were produced."
+            exit 1
+          fi
+          git commit -m "chore(deps): update audited dependencies"
+          git push origin HEAD:chore/repository-audit-hardening
