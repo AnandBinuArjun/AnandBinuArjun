@@ -2,6 +2,7 @@ name: Generate Security UI Motion
 
 on:
   push:
+    branches: [main]
     paths:
       - "scripts/security_ui_motion.py"
       - "assets/ai-security-brain.gif"
