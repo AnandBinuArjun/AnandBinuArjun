@@ -40,7 +40,7 @@ jobs:
           PY
 
       - name: Publish languages SVG
-        uses: crazy-max/ghaction-github-pages@v3.1.0
+        uses: crazy-max/ghaction-github-pages@c0d7ff0487ee0415efb7f32dab10ea880330b1dd # v3.1.0
         with:
           target_branch: languages-output
           build_dir: dist
