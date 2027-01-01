@@ -14,12 +14,14 @@ on:
       - '!profile/Anand-CV.pdf'
       - 'package*.json'
 permissions:
-  contents: write
+  contents: read
 concurrency:
-  group: profile-${{ github.ref }}
-  cancel-in-progress: true
+  group: profile-main-publisher
+  cancel-in-progress: false
 jobs:
   refresh:
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
