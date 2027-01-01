@@ -26,13 +26,13 @@ The featured list prioritises different security areas. It weighs reviewed sourc
 
 - [CyberRange](https://github.com/AnandBinuArjun/Cyber-RANGE-Enterprise) · Detection engineering · 84
 
-- [CloudSentinel](https://github.com/AnandBinuArjun/cloundsentinel) · Cloud security · 76
+- [CloudSentinel](https://github.com/AnandBinuArjun/cloundsentinel) · Cloud security · 75
 
 - [ForensicNexus](https://github.com/AnandBinuArjun/FORENSIC-NEXUS) · Digital forensics · 74
 
 - [IdentitySentinel](https://github.com/AnandBinuArjun/IdentitySentinel) · Identity security · 64
 
-- [NexusOS](https://github.com/AnandBinuArjun/NexusOS) · Access control · 42
+- [NexusOS](https://github.com/AnandBinuArjun/NexusOS) · Access control · 41
 
 - [AI-Powered-Personal-Digital-Safety-Assistant](https://github.com/AnandBinuArjun/AI-Powered-Personal-Digital-Safety-Assistant) · Data protection · 26
 
@@ -48,9 +48,9 @@ The featured list prioritises different security areas. It weighs reviewed sourc
 
 - [Cybertrace](https://github.com/AnandBinuArjun/Cybertrace) · Access control · 28
 
-- [c0de.commit](https://github.com/AnandBinuArjun/c0de.commit) · Detection engineering · 27
-
 - [Aegis](https://github.com/AnandBinuArjun/Aegis) · Cloud security · 26
+
+- [c0de.commit](https://github.com/AnandBinuArjun/c0de.commit) · Detection engineering · 26
 
 - [soar-system](https://github.com/AnandBinuArjun/soar-system) · Detection engineering · 26
 
@@ -104,7 +104,7 @@ The featured list prioritises different security areas. It weighs reviewed sourc
 
 60 detection rules across 2 repositories · 41 unique ATT&CK IDs. Counts cover recognised definitions only. Rule IDs are counted per project. Technique IDs are deduplicated across projects. Lab mappings are not live alerts.
 
-### [cloundsentinel](https://github.com/AnandBinuArjun/cloundsentinel/blob/b128fc5825117ccad0b4dec71becb1d16a1874bf/detections/engine.py) · Cloud · 9 · 2026-12-31
+### [cloundsentinel](https://github.com/AnandBinuArjun/cloundsentinel/blob/b128fc5825117ccad0b4dec71becb1d16a1874bf/detections/engine.py) · Cloud · 9 · 2027-01-01
 
 T1562.008, T1098, T1562.007, T1078.004, T1136.003, T1098.003, T1530
 
@@ -126,11 +126,11 @@ T1562.008, T1098, T1562.007, T1078.004, T1136.003, T1098.003, T1530
 
 - [DET-AZ-004](https://github.com/AnandBinuArjun/cloundsentinel/blob/b128fc5825117ccad0b4dec71becb1d16a1874bf/detections/engine.py) T1562.008
 
-### [Cyber-RANGE-Enterprise](https://github.com/AnandBinuArjun/Cyber-RANGE-Enterprise/blob/6401294dda774b550dbde49a2ff6440de745b48a/docs/ATTACK_COVERAGE.md) · Sigma · 50 · 2026-12-31
+### [Cyber-RANGE-Enterprise](https://github.com/AnandBinuArjun/Cyber-RANGE-Enterprise/blob/6401294dda774b550dbde49a2ff6440de745b48a/docs/ATTACK_COVERAGE.md) · Sigma · 50 · 2027-01-01
 
 T1071.001, T1071.004, T1003.001, T1003.006, T1003.008, T1110, T1110.001, T1110.003, T1558.001, T1558.003, T1070.001, T1218, T1484.001, T1562.001, T1562.002, T1562.004, T1562.007, T1562.008, T1564.004, T1574.002, T1033, T1046, T1059.001, T1530, T1531, T1021.001, T1021.002, T1053.003, T1053.005, T1098, T1098.001, T1098.003, T1136.001, T1543.003, T1546.003, T1547.001, T1547.006, T1055, T1078.004, T1548.003
 
-### [Cyber-RANGE-Enterprise](https://github.com/AnandBinuArjun/Cyber-RANGE-Enterprise/blob/6401294dda774b550dbde49a2ff6440de745b48a/detections/yara/benign_powershell_fixture.yar) · YARA · 1 · 2026-12-31
+### [Cyber-RANGE-Enterprise](https://github.com/AnandBinuArjun/Cyber-RANGE-Enterprise/blob/6401294dda774b550dbde49a2ff6440de745b48a/detections/yara/benign_powershell_fixture.yar) · YARA · 1 · 2027-01-01
 
 
 
@@ -140,29 +140,29 @@ T1071.001, T1071.004, T1003.001, T1003.006, T1003.008, T1110, T1110.001, T1110.0
 
 65 public repository file sets checked. Up to 64 selected files per project. A missing result does not imply the absence of a control or rule.
 
-Repository snapshot through 2026-12-31. Commit samples cover up to 30 recent commits per repository. Weeks run from oldest to newest.
+Repository snapshot through 2027-01-01. Commit samples cover up to 30 recent commits per repository. Weeks run from oldest to newest.
 
 ## Project momentum
 
-- [FORENSIC-NEXUS](https://github.com/AnandBinuArjun/FORENSIC-NEXUS) · 0 / 0 / 0 / 0 / 0 / 30 / 0 / 0
+- [FORENSIC-NEXUS](https://github.com/AnandBinuArjun/FORENSIC-NEXUS) · 0 / 0 / 0 / 0 / 22 / 8 / 0 / 0
 
 - [NexusOS](https://github.com/AnandBinuArjun/NexusOS) · 0 / 0 / 0 / 0 / 0 / 30 / 0 / 0
 
 - [cybersaathi](https://github.com/AnandBinuArjun/cybersaathi) · 0 / 0 / 0 / 0 / 0 / 0 / 0 / 30
 
-- [NadaVerse](https://github.com/AnandBinuArjun/NadaVerse) · 0 / 0 / 3 / 1 / 4 / 2 / 0 / 9
+- [NadaVerse](https://github.com/AnandBinuArjun/NadaVerse) · 0 / 0 / 3 / 1 / 6 / 0 / 0 / 9
 
 - [Aegis](https://github.com/AnandBinuArjun/Aegis) · 0 / 0 / 0 / 0 / 0 / 15 / 0 / 0
 
-- [tarun-repo](https://github.com/AnandBinuArjun/tarun-repo) · 0 / 0 / 0 / 5 / 12 / 0 / 0 / 0
-
-- [cyfra](https://github.com/AnandBinuArjun/cyfra) · 0 / 0 / 0 / 0 / 0 / 0 / 5 / 2
+- [cyfra](https://github.com/AnandBinuArjun/cyfra) · 0 / 0 / 0 / 0 / 0 / 2 / 3 / 2
 
 - [Cybertrace](https://github.com/AnandBinuArjun/Cybertrace) · 0 / 0 / 0 / 0 / 0 / 3 / 0 / 0
 
 - [Cyber-RANGE-Enterprise](https://github.com/AnandBinuArjun/Cyber-RANGE-Enterprise) · 0 / 0 / 0 / 26 / 0 / 0 / 0 / 0
 
 - [cloundsentinel](https://github.com/AnandBinuArjun/cloundsentinel) · 0 / 0 / 17 / 0 / 0 / 0 / 0 / 0
+
+- [tarun-repo](https://github.com/AnandBinuArjun/tarun-repo) · 0 / 0 / 0 / 17 / 0 / 0 / 0 / 0
 
 - [c0de.commit](https://github.com/AnandBinuArjun/c0de.commit) · 0 / 0 / 7 / 0 / 0 / 0 / 0 / 0
 
@@ -176,7 +176,7 @@ Repository snapshot through 2026-12-31. Commit samples cover up to 30 recent com
 
 ## CyberRange rule mappings
 
-[Source matrix](https://github.com/AnandBinuArjun/Cyber-RANGE-Enterprise/blob/main/docs/ATTACK_COVERAGE.md) · 2026-12-31. These rules use synthetic fixtures. Results do not measure production performance.
+[Source matrix](https://github.com/AnandBinuArjun/Cyber-RANGE-Enterprise/blob/main/docs/ATTACK_COVERAGE.md) · 2027-01-01. These rules use synthetic fixtures. Results do not measure production performance.
 
 - Command And Control · 4 rules · T1071.001, T1071.004
 
