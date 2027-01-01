@@ -127,6 +127,7 @@ export async function exportsForProfile(c, d, m, info) {
   pdf.end();
   await finished(out);
   for (const [key, p] of [
+    ["week", m.weekly],
     ["month", m.monthly],
     ["year", m.annual],
   ]) {
@@ -148,13 +149,15 @@ export async function exportsForProfile(c, d, m, info) {
         escape(s) +
         "</text>");
     line(70, 102, "@" + c.username + "   /   " + p.prefix, 32, "#FF8587");
-    line(65, 212, key === "month" ? "MONTH IN CODE" : "YEAR IN CODE", 80);
+    line(65, 212, key === "week" ? "WEEK IN CODE" : key === "month" ? "MONTH IN CODE" : "YEAR IN CODE", 80);
     line(61, 432, p.total, 174, "#FF5A5E");
     line(70, 505, "GitHub contributions", 43);
     const series =
-      key === "month"
-        ? d.days.filter((x) => x[0].startsWith(p.prefix)).map((x) => x[1])
-        : m.months.map((mo, i) => (mo.startsWith(p.prefix) ? m.totals[i] : 0));
+      key === "week"
+        ? d.days.slice(-7).map((x) => x[1])
+        : key === "month"
+          ? d.days.filter((x) => x[0].startsWith(p.prefix)).map((x) => x[1])
+          : m.months.map((mo, i) => (mo.startsWith(p.prefix) ? m.totals[i] : 0));
     const step = 940 / series.length;
     series.forEach((v, i) => {
       for (let j = 0; j < 10; j++) {
