@@ -38,7 +38,7 @@ The featured list prioritises different security areas. It weighs reviewed sourc
 
 - [threat-intelligence-cti-analysis](https://github.com/AnandBinuArjun/threat-intelligence-cti-analysis) · Threat intelligence · 21
 
-- [AnandBinuArjun.github.io](https://github.com/AnandBinuArjun/AnandBinuArjun.github.io) · Application security · 17
+- [CODEX-CYEBRSTIKE](https://github.com/AnandBinuArjun/CODEX-CYEBRSTIKE) · Application security · 18
 
 - [Smart-Home-IoT-Anomaly-Detection-Engine](https://github.com/AnandBinuArjun/Smart-Home-IoT-Anomaly-Detection-Engine) · Network security · 11
 
@@ -56,19 +56,19 @@ The featured list prioritises different security areas. It weighs reviewed sourc
 
 - [security_assisstant](https://github.com/AnandBinuArjun/security_assisstant) · Access control · 24
 
+- [REDRECON-X](https://github.com/AnandBinuArjun/REDRECON-X) · Access control · 22
+
 - [AegisFlow](https://github.com/AnandBinuArjun/AegisFlow) · Access control · 21
 
 - [OTP-FRAME](https://github.com/AnandBinuArjun/OTP-FRAME) · Cloud security · 21
 
-- [REDRECON-X](https://github.com/AnandBinuArjun/REDRECON-X) · Access control · 20
-
 - [SENTINEL-IOT](https://github.com/AnandBinuArjun/SENTINEL-IOT) · Detection engineering · 19
+
+- [AnandBinuArjun.github.io](https://github.com/AnandBinuArjun/AnandBinuArjun.github.io) · Application security · 17
 
 - [-Security-focused-Discord-bot](https://github.com/AnandBinuArjun/-Security-focused-Discord-bot) · Access control · 16
 
 - [ai-credential-hygiene](https://github.com/AnandBinuArjun/ai-credential-hygiene) · Cloud security · 16
-
-- [CODEX-CYEBRSTIKE](https://github.com/AnandBinuArjun/CODEX-CYEBRSTIKE) · Application security · 16
 
 - [GeoGuardian-AI-](https://github.com/AnandBinuArjun/GeoGuardian-AI-) · Detection engineering · 16
 
@@ -76,7 +76,9 @@ The featured list prioritises different security areas. It weighs reviewed sourc
 
 - [Vulnerability-Management-Platform](https://github.com/AnandBinuArjun/Vulnerability-Management-Platform) · Access control · 14
 
-- [AI-Cyber-Threat-Advisor](https://github.com/AnandBinuArjun/AI-Cyber-Threat-Advisor) · Detection engineering · 11
+- [AI-Cyber-Threat-Advisor](https://github.com/AnandBinuArjun/AI-Cyber-Threat-Advisor) · Detection engineering · 13
+
+- [SME-Cyber-Risk-Dashboard](https://github.com/AnandBinuArjun/SME-Cyber-Risk-Dashboard) · Access control · 13
 
 - [Anti-Fraud-AI-for-UPI-Banking](https://github.com/AnandBinuArjun/Anti-Fraud-AI-for-UPI-Banking) · Cloud security · 11
 
@@ -86,19 +88,17 @@ The featured list prioritises different security areas. It weighs reviewed sourc
 
 - [local-ai-siem](https://github.com/AnandBinuArjun/local-ai-siem) · Detection engineering · 11
 
-- [SME-Cyber-Risk-Dashboard](https://github.com/AnandBinuArjun/SME-Cyber-Risk-Dashboard) · Access control · 11
-
 - [ip-whitelist](https://github.com/AnandBinuArjun/ip-whitelist) · Access control · 9
 
 - [Multi-Functional-Cybersecurity-Discord-Bot-in-Python](https://github.com/AnandBinuArjun/Multi-Functional-Cybersecurity-Discord-Bot-in-Python) · Threat intelligence · 9
 
 ## Shared technologies
 
-- Python · [CyberRange](https://github.com/AnandBinuArjun/Cyber-RANGE-Enterprise), [CloudSentinel](https://github.com/AnandBinuArjun/cloundsentinel), [ForensicNexus](https://github.com/AnandBinuArjun/FORENSIC-NEXUS), [IdentitySentinel](https://github.com/AnandBinuArjun/IdentitySentinel), [NexusOS](https://github.com/AnandBinuArjun/NexusOS), [AI-Powered-Personal-Digital-Safety-Assistant](https://github.com/AnandBinuArjun/AI-Powered-Personal-Digital-Safety-Assistant), [threat-intelligence-cti-analysis](https://github.com/AnandBinuArjun/threat-intelligence-cti-analysis), [Smart-Home-IoT-Anomaly-Detection-Engine](https://github.com/AnandBinuArjun/Smart-Home-IoT-Anomaly-Detection-Engine), [tarun-repo](https://github.com/AnandBinuArjun/tarun-repo), [Cybertrace](https://github.com/AnandBinuArjun/Cybertrace), [Aegis](https://github.com/AnandBinuArjun/Aegis), [security_assisstant](https://github.com/AnandBinuArjun/security_assisstant), [AegisFlow](https://github.com/AnandBinuArjun/AegisFlow), [REDRECON-X](https://github.com/AnandBinuArjun/REDRECON-X), [SENTINEL-IOT](https://github.com/AnandBinuArjun/SENTINEL-IOT), [-Security-focused-Discord-bot](https://github.com/AnandBinuArjun/-Security-focused-Discord-bot), [ai-credential-hygiene](https://github.com/AnandBinuArjun/ai-credential-hygiene), [CODEX-CYEBRSTIKE](https://github.com/AnandBinuArjun/CODEX-CYEBRSTIKE), [GeoGuardian-AI-](https://github.com/AnandBinuArjun/GeoGuardian-AI-), [ML---Data-Driven-Forensic-Automation](https://github.com/AnandBinuArjun/ML---Data-Driven-Forensic-Automation), [Vulnerability-Management-Platform](https://github.com/AnandBinuArjun/Vulnerability-Management-Platform), [AI-Cyber-Threat-Advisor](https://github.com/AnandBinuArjun/AI-Cyber-Threat-Advisor), [Anti-Fraud-AI-for-UPI-Banking](https://github.com/AnandBinuArjun/Anti-Fraud-AI-for-UPI-Banking), [Cyber-investigation-Analysis-Standard-Expression-CASE-](https://github.com/AnandBinuArjun/Cyber-investigation-Analysis-Standard-Expression-CASE-), [LLM-Driven-Threat-Hunting-Assistant-for-Machine](https://github.com/AnandBinuArjun/LLM-Driven-Threat-Hunting-Assistant-for-Machine), [local-ai-siem](https://github.com/AnandBinuArjun/local-ai-siem), [SME-Cyber-Risk-Dashboard](https://github.com/AnandBinuArjun/SME-Cyber-Risk-Dashboard), [ip-whitelist](https://github.com/AnandBinuArjun/ip-whitelist), [Multi-Functional-Cybersecurity-Discord-Bot-in-Python](https://github.com/AnandBinuArjun/Multi-Functional-Cybersecurity-Discord-Bot-in-Python)
+- Python · [CyberRange](https://github.com/AnandBinuArjun/Cyber-RANGE-Enterprise), [CloudSentinel](https://github.com/AnandBinuArjun/cloundsentinel), [ForensicNexus](https://github.com/AnandBinuArjun/FORENSIC-NEXUS), [IdentitySentinel](https://github.com/AnandBinuArjun/IdentitySentinel), [NexusOS](https://github.com/AnandBinuArjun/NexusOS), [AI-Powered-Personal-Digital-Safety-Assistant](https://github.com/AnandBinuArjun/AI-Powered-Personal-Digital-Safety-Assistant), [threat-intelligence-cti-analysis](https://github.com/AnandBinuArjun/threat-intelligence-cti-analysis), [CODEX-CYEBRSTIKE](https://github.com/AnandBinuArjun/CODEX-CYEBRSTIKE), [Smart-Home-IoT-Anomaly-Detection-Engine](https://github.com/AnandBinuArjun/Smart-Home-IoT-Anomaly-Detection-Engine), [tarun-repo](https://github.com/AnandBinuArjun/tarun-repo), [Cybertrace](https://github.com/AnandBinuArjun/Cybertrace), [Aegis](https://github.com/AnandBinuArjun/Aegis), [security_assisstant](https://github.com/AnandBinuArjun/security_assisstant), [REDRECON-X](https://github.com/AnandBinuArjun/REDRECON-X), [AegisFlow](https://github.com/AnandBinuArjun/AegisFlow), [SENTINEL-IOT](https://github.com/AnandBinuArjun/SENTINEL-IOT), [-Security-focused-Discord-bot](https://github.com/AnandBinuArjun/-Security-focused-Discord-bot), [ai-credential-hygiene](https://github.com/AnandBinuArjun/ai-credential-hygiene), [GeoGuardian-AI-](https://github.com/AnandBinuArjun/GeoGuardian-AI-), [ML---Data-Driven-Forensic-Automation](https://github.com/AnandBinuArjun/ML---Data-Driven-Forensic-Automation), [Vulnerability-Management-Platform](https://github.com/AnandBinuArjun/Vulnerability-Management-Platform), [AI-Cyber-Threat-Advisor](https://github.com/AnandBinuArjun/AI-Cyber-Threat-Advisor), [SME-Cyber-Risk-Dashboard](https://github.com/AnandBinuArjun/SME-Cyber-Risk-Dashboard), [Anti-Fraud-AI-for-UPI-Banking](https://github.com/AnandBinuArjun/Anti-Fraud-AI-for-UPI-Banking), [Cyber-investigation-Analysis-Standard-Expression-CASE-](https://github.com/AnandBinuArjun/Cyber-investigation-Analysis-Standard-Expression-CASE-), [LLM-Driven-Threat-Hunting-Assistant-for-Machine](https://github.com/AnandBinuArjun/LLM-Driven-Threat-Hunting-Assistant-for-Machine), [local-ai-siem](https://github.com/AnandBinuArjun/local-ai-siem), [ip-whitelist](https://github.com/AnandBinuArjun/ip-whitelist), [Multi-Functional-Cybersecurity-Discord-Bot-in-Python](https://github.com/AnandBinuArjun/Multi-Functional-Cybersecurity-Discord-Bot-in-Python)
 
-- FastAPI · [CyberRange](https://github.com/AnandBinuArjun/Cyber-RANGE-Enterprise), [CloudSentinel](https://github.com/AnandBinuArjun/cloundsentinel), [ForensicNexus](https://github.com/AnandBinuArjun/FORENSIC-NEXUS), [IdentitySentinel](https://github.com/AnandBinuArjun/IdentitySentinel), [NexusOS](https://github.com/AnandBinuArjun/NexusOS), [AI-Powered-Personal-Digital-Safety-Assistant](https://github.com/AnandBinuArjun/AI-Powered-Personal-Digital-Safety-Assistant), [Smart-Home-IoT-Anomaly-Detection-Engine](https://github.com/AnandBinuArjun/Smart-Home-IoT-Anomaly-Detection-Engine), [tarun-repo](https://github.com/AnandBinuArjun/tarun-repo), [Cybertrace](https://github.com/AnandBinuArjun/Cybertrace), [Aegis](https://github.com/AnandBinuArjun/Aegis), [AegisFlow](https://github.com/AnandBinuArjun/AegisFlow), [REDRECON-X](https://github.com/AnandBinuArjun/REDRECON-X), [SENTINEL-IOT](https://github.com/AnandBinuArjun/SENTINEL-IOT), [ai-credential-hygiene](https://github.com/AnandBinuArjun/ai-credential-hygiene), [Vulnerability-Management-Platform](https://github.com/AnandBinuArjun/Vulnerability-Management-Platform), [AI-Cyber-Threat-Advisor](https://github.com/AnandBinuArjun/AI-Cyber-Threat-Advisor), [Anti-Fraud-AI-for-UPI-Banking](https://github.com/AnandBinuArjun/Anti-Fraud-AI-for-UPI-Banking), [LLM-Driven-Threat-Hunting-Assistant-for-Machine](https://github.com/AnandBinuArjun/LLM-Driven-Threat-Hunting-Assistant-for-Machine), [local-ai-siem](https://github.com/AnandBinuArjun/local-ai-siem), [SME-Cyber-Risk-Dashboard](https://github.com/AnandBinuArjun/SME-Cyber-Risk-Dashboard)
+- FastAPI · [CyberRange](https://github.com/AnandBinuArjun/Cyber-RANGE-Enterprise), [CloudSentinel](https://github.com/AnandBinuArjun/cloundsentinel), [ForensicNexus](https://github.com/AnandBinuArjun/FORENSIC-NEXUS), [IdentitySentinel](https://github.com/AnandBinuArjun/IdentitySentinel), [NexusOS](https://github.com/AnandBinuArjun/NexusOS), [AI-Powered-Personal-Digital-Safety-Assistant](https://github.com/AnandBinuArjun/AI-Powered-Personal-Digital-Safety-Assistant), [Smart-Home-IoT-Anomaly-Detection-Engine](https://github.com/AnandBinuArjun/Smart-Home-IoT-Anomaly-Detection-Engine), [tarun-repo](https://github.com/AnandBinuArjun/tarun-repo), [Cybertrace](https://github.com/AnandBinuArjun/Cybertrace), [Aegis](https://github.com/AnandBinuArjun/Aegis), [REDRECON-X](https://github.com/AnandBinuArjun/REDRECON-X), [AegisFlow](https://github.com/AnandBinuArjun/AegisFlow), [SENTINEL-IOT](https://github.com/AnandBinuArjun/SENTINEL-IOT), [ai-credential-hygiene](https://github.com/AnandBinuArjun/ai-credential-hygiene), [Vulnerability-Management-Platform](https://github.com/AnandBinuArjun/Vulnerability-Management-Platform), [AI-Cyber-Threat-Advisor](https://github.com/AnandBinuArjun/AI-Cyber-Threat-Advisor), [SME-Cyber-Risk-Dashboard](https://github.com/AnandBinuArjun/SME-Cyber-Risk-Dashboard), [Anti-Fraud-AI-for-UPI-Banking](https://github.com/AnandBinuArjun/Anti-Fraud-AI-for-UPI-Banking), [LLM-Driven-Threat-Hunting-Assistant-for-Machine](https://github.com/AnandBinuArjun/LLM-Driven-Threat-Hunting-Assistant-for-Machine), [local-ai-siem](https://github.com/AnandBinuArjun/local-ai-siem)
 
-- CSS · [CloudSentinel](https://github.com/AnandBinuArjun/cloundsentinel), [ForensicNexus](https://github.com/AnandBinuArjun/FORENSIC-NEXUS), [IdentitySentinel](https://github.com/AnandBinuArjun/IdentitySentinel), [NexusOS](https://github.com/AnandBinuArjun/NexusOS), [AnandBinuArjun.github.io](https://github.com/AnandBinuArjun/AnandBinuArjun.github.io), [Smart-Home-IoT-Anomaly-Detection-Engine](https://github.com/AnandBinuArjun/Smart-Home-IoT-Anomaly-Detection-Engine), [CivicShield](https://github.com/AnandBinuArjun/CivicShield), [tarun-repo](https://github.com/AnandBinuArjun/tarun-repo), [Cybertrace](https://github.com/AnandBinuArjun/Cybertrace), [c0de.commit](https://github.com/AnandBinuArjun/c0de.commit), [soar-system](https://github.com/AnandBinuArjun/soar-system), [AegisFlow](https://github.com/AnandBinuArjun/AegisFlow), [SENTINEL-IOT](https://github.com/AnandBinuArjun/SENTINEL-IOT), [ai-credential-hygiene](https://github.com/AnandBinuArjun/ai-credential-hygiene), [CODEX-CYEBRSTIKE](https://github.com/AnandBinuArjun/CODEX-CYEBRSTIKE), [Vulnerability-Management-Platform](https://github.com/AnandBinuArjun/Vulnerability-Management-Platform), [AI-Cyber-Threat-Advisor](https://github.com/AnandBinuArjun/AI-Cyber-Threat-Advisor), [Anti-Fraud-AI-for-UPI-Banking](https://github.com/AnandBinuArjun/Anti-Fraud-AI-for-UPI-Banking), [SME-Cyber-Risk-Dashboard](https://github.com/AnandBinuArjun/SME-Cyber-Risk-Dashboard)
+- CSS · [CloudSentinel](https://github.com/AnandBinuArjun/cloundsentinel), [ForensicNexus](https://github.com/AnandBinuArjun/FORENSIC-NEXUS), [IdentitySentinel](https://github.com/AnandBinuArjun/IdentitySentinel), [NexusOS](https://github.com/AnandBinuArjun/NexusOS), [CODEX-CYEBRSTIKE](https://github.com/AnandBinuArjun/CODEX-CYEBRSTIKE), [Smart-Home-IoT-Anomaly-Detection-Engine](https://github.com/AnandBinuArjun/Smart-Home-IoT-Anomaly-Detection-Engine), [CivicShield](https://github.com/AnandBinuArjun/CivicShield), [tarun-repo](https://github.com/AnandBinuArjun/tarun-repo), [Cybertrace](https://github.com/AnandBinuArjun/Cybertrace), [c0de.commit](https://github.com/AnandBinuArjun/c0de.commit), [soar-system](https://github.com/AnandBinuArjun/soar-system), [AegisFlow](https://github.com/AnandBinuArjun/AegisFlow), [SENTINEL-IOT](https://github.com/AnandBinuArjun/SENTINEL-IOT), [AnandBinuArjun.github.io](https://github.com/AnandBinuArjun/AnandBinuArjun.github.io), [ai-credential-hygiene](https://github.com/AnandBinuArjun/ai-credential-hygiene), [Vulnerability-Management-Platform](https://github.com/AnandBinuArjun/Vulnerability-Management-Platform), [AI-Cyber-Threat-Advisor](https://github.com/AnandBinuArjun/AI-Cyber-Threat-Advisor), [SME-Cyber-Risk-Dashboard](https://github.com/AnandBinuArjun/SME-Cyber-Risk-Dashboard), [Anti-Fraud-AI-for-UPI-Banking](https://github.com/AnandBinuArjun/Anti-Fraud-AI-for-UPI-Banking)
 
 ## Documented detections
 
@@ -150,13 +150,27 @@ Repository snapshot through 2027-01-01. Commit samples cover up to 30 recent com
 
 - [cybersaathi](https://github.com/AnandBinuArjun/cybersaathi) · 0 / 0 / 0 / 0 / 0 / 0 / 0 / 30
 
-- [NadaVerse](https://github.com/AnandBinuArjun/NadaVerse) · 0 / 0 / 3 / 1 / 6 / 0 / 0 / 9
+- [NadaVerse](https://github.com/AnandBinuArjun/NadaVerse) · 0 / 0 / 3 / 1 / 6 / 0 / 0 / 10
 
 - [Aegis](https://github.com/AnandBinuArjun/Aegis) · 0 / 0 / 0 / 0 / 0 / 15 / 0 / 0
 
 - [cyfra](https://github.com/AnandBinuArjun/cyfra) · 0 / 0 / 0 / 0 / 0 / 2 / 3 / 2
 
 - [Cybertrace](https://github.com/AnandBinuArjun/Cybertrace) · 0 / 0 / 0 / 0 / 0 / 3 / 0 / 0
+
+- [career-intelligence-platform](https://github.com/AnandBinuArjun/career-intelligence-platform) · 0 / 0 / 1 / 0 / 0 / 0 / 0 / 1
+
+- [jobguard-uk](https://github.com/AnandBinuArjun/jobguard-uk) · 0 / 0 / 0 / 0 / 0 / 0 / 0 / 1
+
+- [RANSOMWATCH](https://github.com/AnandBinuArjun/RANSOMWATCH) · 0 / 0 / 0 / 0 / 0 / 0 / 0 / 1
+
+- [SME-Cyber-Risk-Dashboard](https://github.com/AnandBinuArjun/SME-Cyber-Risk-Dashboard) · 0 / 0 / 0 / 0 / 0 / 0 / 0 / 1
+
+- [AI-Cyber-Threat-Advisor](https://github.com/AnandBinuArjun/AI-Cyber-Threat-Advisor) · 0 / 0 / 0 / 0 / 0 / 0 / 0 / 1
+
+- [CODEX-CYEBRSTIKE](https://github.com/AnandBinuArjun/CODEX-CYEBRSTIKE) · 0 / 0 / 0 / 0 / 0 / 0 / 0 / 1
+
+- [REDRECON-X](https://github.com/AnandBinuArjun/REDRECON-X) · 0 / 0 / 0 / 0 / 0 / 0 / 0 / 1
 
 - [Cyber-RANGE-Enterprise](https://github.com/AnandBinuArjun/Cyber-RANGE-Enterprise) · 0 / 0 / 0 / 26 / 0 / 0 / 0 / 0
 
@@ -168,11 +182,11 @@ Repository snapshot through 2027-01-01. Commit samples cover up to 30 recent com
 
 - [IdentitySentinel](https://github.com/AnandBinuArjun/IdentitySentinel) · 0 / 0 / 2 / 0 / 0 / 0 / 0 / 0
 
-- [career-intelligence-platform](https://github.com/AnandBinuArjun/career-intelligence-platform) · 0 / 0 / 1 / 0 / 0 / 0 / 0 / 0
-
 ## Displayed stack history
 
 - 2026-12-27 · Baseline · CSS, Celery, Docker, FastAPI, Flask, GitHub Actions, HTML, JavaScript, Next.js, Node.js, NumPy, PostgreSQL, PyTorch, Python, React, Redis, SQLAlchemy, SQLite, Shell, Supabase, Tailwind CSS, Terraform, TypeScript, Vite, pandas, scikit-learn · Left · none
+
+- 2027-01-01 · Entered · Hugging Face, OpenAI · Left · Celery, Flask
 
 ## CyberRange rule mappings
 
