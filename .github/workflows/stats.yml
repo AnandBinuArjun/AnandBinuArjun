@@ -10,7 +10,7 @@ on:
 
 concurrency:
   group: profile-stats-output
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   generate:
@@ -21,7 +21,7 @@ jobs:
 
     steps:
       - name: Generate stats SVG
-        uses: readme-tools/github-readme-stats-action@v1
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
         with:
           card: stats
           options: username=${{ github.repository_owner }}&hide_title=false&hide_rank=false&show_icons=true&include_all_commits=true&count_private=true&disable_animations=false&theme=dracula&locale=en&hide_border=false
@@ -40,7 +40,7 @@ jobs:
           PY
 
       - name: Publish stats SVG
-        uses: crazy-max/ghaction-github-pages@c0d7ff0487ee0415efb7f32dab10ea880330b1dd # v3.1.0
+        uses: crazy-max/ghaction-github-pages@80cf0dddcbee30a0e5f9da6af0402c3aef8d1856 # v5.1.0
         with:
           target_branch: stats-output
           build_dir: dist
