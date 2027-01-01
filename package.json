@@ -10,7 +10,7 @@
     "test": "node --test profile/*.test.mjs && node profile/check.mjs"
   },
   "dependencies": {
-    "@fontsource/jetbrains-mono": "5.2.8",
+    "@fontsource/jetbrains-mono": "6.0.1",
     "pdfkit": "0.17.2",
     "saxes": "6.0.0",
     "sharp": "0.35.6",
