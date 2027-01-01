@@ -36,7 +36,7 @@ jobs:
       - run: npm ci
       - run: npm run fetch
         env:
-          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN || github.token }}
       - run: npm run render && npm test
       - name: Publish validated files and verify the committed output
         run: bash profile/publish.sh
