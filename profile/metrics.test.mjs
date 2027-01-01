@@ -53,7 +53,7 @@ test("weekly metrics support fewer than seven available days", () => {
   assert.deepEqual(result.weekly.peak, ["2027-01-01", 3]);
 });
 
-test("weekly new-repository count excludes repositories created before the window", () => {
+test("weekly new-repository count excludes pre-window and future creation dates", () => {
   const result = analyse(
     fixture(
       Array.from({ length: 10 }, (_, i) => [
