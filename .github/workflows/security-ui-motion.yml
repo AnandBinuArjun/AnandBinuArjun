@@ -31,7 +31,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: profile-main-publisher
+  group: profile-publisher-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
