@@ -138,7 +138,7 @@ T1071.001, T1071.004, T1003.001, T1003.006, T1003.008, T1110, T1110.001, T1110.0
 
 ## Scan scope
 
-65 public repository file sets checked. Up to 64 selected files per project. A missing result does not imply the absence of a control or rule.
+66 public repository file sets checked. Up to 64 selected files per project. A missing result does not imply the absence of a control or rule.
 
 Repository snapshot through 2027-01-01. Commit samples cover up to 30 recent commits per repository. Weeks run from oldest to newest.
 
@@ -153,6 +153,8 @@ Repository snapshot through 2027-01-01. Commit samples cover up to 30 recent com
 - [NadaVerse](https://github.com/AnandBinuArjun/NadaVerse) · 0 / 0 / 3 / 1 / 6 / 0 / 0 / 10
 
 - [Aegis](https://github.com/AnandBinuArjun/Aegis) · 0 / 0 / 0 / 0 / 0 / 15 / 0 / 0
+
+- [cyfra-mailsentinel](https://github.com/AnandBinuArjun/cyfra-mailsentinel) · 0 / 0 / 0 / 0 / 0 / 0 / 0 / 12
 
 - [cyfra](https://github.com/AnandBinuArjun/cyfra) · 0 / 0 / 0 / 0 / 0 / 2 / 3 / 2
 
