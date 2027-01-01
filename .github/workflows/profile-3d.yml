@@ -10,7 +10,7 @@ on:
       - "scripts/generate-dashboard.py"
 
 concurrency:
-  group: profile-main-publisher
+  group: profile-publisher-${{ github.ref }}
   cancel-in-progress: false
 
 permissions:
