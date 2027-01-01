@@ -80,5 +80,7 @@ jobs:
             echo "No generated changes."
           else
             git commit -m "chore: refresh profile dashboard and 3D contribution profile"
-            git push
+            git fetch origin "refs/heads/${GITHUB_REF_NAME}:refs/remotes/origin/${GITHUB_REF_NAME}"
+            git rebase "refs/remotes/origin/${GITHUB_REF_NAME}"
+            git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
           fi
