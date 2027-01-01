@@ -1968,6 +1968,7 @@ for (const dark of [false, true]) {
     await save("brand-" + i, w, 124, name + " · " + sub, url);
   }
   for (const [key, p] of [
+    ["week", m.weekly],
     ["month", m.monthly],
     ["year", m.annual],
   ]) {
@@ -1978,7 +1979,9 @@ for (const dark of [false, true]) {
     const parts =
       key === "year"
         ? m.totals
-        : days.filter((x) => x[0].startsWith(p.prefix)).map((x) => x[1]);
+        : key === "week"
+          ? days.slice(-7).map((x) => x[1])
+          : days.filter((x) => x[0].startsWith(p.prefix)).map((x) => x[1]);
     parts.forEach((v, i) => {
       const step = 258 / parts.length,
         h = 3 + Math.round((88 * v) / Math.max(1, ...parts));
@@ -2222,7 +2225,7 @@ const groups = [
       "garden",
     ],
   ],
-  ["08  ·  Monthly and annual Wrapped", ["wrapped-month", "wrapped-year"]],
+  ["08  ·  Weekly, monthly and annual Wrapped", ["wrapped-week", "wrapped-month", "wrapped-year"]],
   [
     "09  ·  Brands, Carnatic violin and Kerala",
     [
