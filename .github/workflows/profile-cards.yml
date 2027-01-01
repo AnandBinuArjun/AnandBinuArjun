@@ -4,7 +4,6 @@ on:
     - cron: '17 3 * * *'
   workflow_dispatch:
   push:
-    branches: [main]
     paths:
       - 'profile/**'
       - '!profile/cards/**'
@@ -39,6 +38,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
       - run: npm run render && npm test
       - name: Publish validated files and verify the committed output
+        if: github.ref == 'refs/heads/main'
         run: bash profile/publish.sh
       - name: Record refresh metrics
         if: always()
