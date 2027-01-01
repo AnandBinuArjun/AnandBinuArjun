@@ -316,11 +316,19 @@ export function selectStack(config, records, now = Date.now()) {
 }
 
 // Read public source metadata as data only. Never run commands from a project.
-export async function scanRepository(repo, languages, token, request = fetch) {
+export async function scanRepository(
+  repo,
+  languages,
+  token,
+  request = fetch,
+  options = {},
+) {
   const record = evidence(repo, languages);
   const sha = repo.defaultBranchRef?.target?.oid;
   if (!sha) return record;
   const base = "https://api.github.com/repos/" + repo.nameWithOwner + "/git/";
+  const maxFiles = Math.min(64, Math.max(1, options.maxFilesPerRepository ?? 6));
+  const maxManifests = Math.min(16, Math.max(1, options.maxManifestsPerRepository ?? 2));
   async function get(path) {
     const res = await request(base + path, {
       headers: {
@@ -358,7 +366,7 @@ export async function scanRepository(repo, languages, token, request = fetch) {
     record.files = Object.fromEntries(
       indicators.map((path) => [path, paths.has(path)]),
     );
-  record.signals = await collect(tree, get);
+  record.signals = await collect(tree, get, maxFiles);
   record.signals.partial ||= !!truncated;
   const manifests = [];
   for (const f of tree) {
@@ -370,9 +378,9 @@ export async function scanRepository(repo, languages, token, request = fetch) {
       a.path.split("/").length - b.path.split("/").length ||
       a.path.localeCompare(b.path),
   );
-  if (manifests.length > 16)
+  if (manifests.length > maxManifests)
     console.warn("Manifest limit reached for " + repo.name);
-  for (const f of manifests.slice(0, 16)) {
+  for (const f of manifests.slice(0, maxManifests)) {
     const blob = await get("blobs/" + f.sha);
     if (blob?.encoding !== "base64") continue;
     try {
