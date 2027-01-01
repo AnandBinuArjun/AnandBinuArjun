@@ -6,7 +6,7 @@ const config = JSON.parse(
 );
 const asOf = new Date().toISOString().slice(0, 10);
 const year = Number(asOf.slice(0, 4));
-import { eligible, scanRepository } from "./stack.mjs";
+import { eligible, scanCandidates, scanRepository } from "./stack.mjs";
 import { readFile, mkdir, writeFile, rename } from "node:fs/promises";
 const token = process.env.GITHUB_TOKEN;
 if (!token) {
@@ -129,16 +129,37 @@ do {
           (n) => (Date.parse(n.closedAt) - Date.parse(n.createdAt)) / 3600000,
         ),
     });
-    if (include) {
-      repo.pinned = pinned.has(repo.id);
-      const record = await scanRepository(repo, languages, token, retry);
-      result.repositories.at(-1).files = record.files;
-      result.repositories.at(-1).signals = record.signals;
-      result.stackRecords.push(record);
-    }
   }
   after = page.pageInfo.hasNextPage ? page.pageInfo.endCursor : null;
 } while (after);
+if (dynamicStack?.enabled) {
+  const priorityNames = new Set(
+    (config.review?.showcase || []).map((item) => String(item[2]).toLowerCase()),
+  );
+  const candidates = scanCandidates(
+    result.repositories,
+    pinned,
+    dynamicStack,
+    priorityNames,
+  );
+  for (const repo of candidates) {
+    repo.pinned = pinned.has(repo.id);
+    const input = {
+      ...repo,
+      defaultBranchRef: repo.oid ? { target: { oid: repo.oid } } : null,
+    };
+    const record = await scanRepository(
+      input,
+      repo.languages,
+      token,
+      retry,
+      dynamicStack,
+    );
+    repo.files = record.files;
+    repo.signals = record.signals;
+    result.stackRecords.push(record);
+  }
+}
 const dir = new URL("data/", import.meta.url);
 await mkdir(dir, { recursive: true });
 result.asOf = asOf;

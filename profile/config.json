@@ -211,7 +211,10 @@
       "AWS",
       "PowerShell"
     ],
-    "exclude": []
+    "exclude": [],
+    "maxRepositories": 8,
+    "maxSignalFiles": 24,
+    "maxManifestFiles": 8
   },
   "sync": {
     "avatar": true,

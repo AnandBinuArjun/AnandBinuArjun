@@ -76,3 +76,23 @@ test("missing documentation leaves no invented project skills", () => {
   assert.equal(out.total, 0);
   assert.equal(out.routes.length, 0);
 });
+
+test("evidence collection caps blob requests and marks the scan partial", async () => {
+  const tree = Array.from({ length: 5 }, (_, i) => ({
+    path: "rules/rule-" + i + ".yml",
+    type: "blob",
+    mode: "100644",
+    size: 80,
+    sha: "blob-" + i,
+  }));
+  const calls = [];
+  const result = await collect(tree, async (path) => {
+    calls.push(path);
+    return {
+      encoding: "base64",
+      content: Buffer.from("logsource:\n  product: windows\ndetection:\n  condition: selection\n").toString("base64"),
+    };
+  }, 2);
+  assert.equal(calls.length, 2);
+  assert.equal(result.partial, true);
+});

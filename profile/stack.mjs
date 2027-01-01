@@ -147,6 +147,25 @@ export const eligible = (r, opt) =>
   !r.isPrivate &&
   !(opt.excludeForks && r.isFork) &&
   !(opt.excludeArchived && r.isArchived);
+
+// Bound repository scans to the strongest public candidates instead of walking
+// every public repository on every refresh.
+export function scanCandidates(repositories, pinned, opt, priorityNames = new Set()) {
+  const limit = Math.max(1, Math.min(20, Number(opt.maxRepositories) || 8));
+  return repositories
+    .filter((r) => eligible(r, opt) && r.oid)
+    .sort((a, b) => {
+      const priority = (name) => priorityNames.has(name.toLowerCase()) ? 1 : 0;
+      return (
+        priority(b.name) - priority(a.name) ||
+        Number(pinned.has(b.id)) - Number(pinned.has(a.id)) ||
+        String(b.pushedAt || "").localeCompare(String(a.pushedAt || "")) ||
+        (b.stars || 0) - (a.stars || 0) ||
+        a.name.localeCompare(b.name)
+      );
+    })
+    .slice(0, limit);
+}
 export function evidence(r, languages = {}) {
   const tech = {};
   for (const [raw, bytes] of Object.entries(languages)) {
@@ -316,7 +335,7 @@ export function selectStack(config, records, now = Date.now()) {
 }
 
 // Read public source metadata as data only. Never run commands from a project.
-export async function scanRepository(repo, languages, token, request = fetch) {
+export async function scanRepository(repo, languages, token, request = fetch, limits = {}) {
   const record = evidence(repo, languages);
   const sha = repo.defaultBranchRef?.target?.oid;
   if (!sha) return record;
@@ -358,7 +377,7 @@ export async function scanRepository(repo, languages, token, request = fetch) {
     record.files = Object.fromEntries(
       indicators.map((path) => [path, paths.has(path)]),
     );
-  record.signals = await collect(tree, get);
+  record.signals = await collect(tree, get, limits.maxSignalFiles ?? 24);
   record.signals.partial ||= !!truncated;
   const manifests = [];
   for (const f of tree) {
@@ -370,9 +389,10 @@ export async function scanRepository(repo, languages, token, request = fetch) {
       a.path.split("/").length - b.path.split("/").length ||
       a.path.localeCompare(b.path),
   );
-  if (manifests.length > 16)
+  const manifestLimit = Math.max(0, Math.min(16, limits.maxManifestFiles ?? 8));
+  if (manifests.length > manifestLimit)
     console.warn("Manifest limit reached for " + repo.name);
-  for (const f of manifests.slice(0, 16)) {
+  for (const f of manifests.slice(0, manifestLimit)) {
     const blob = await get("blobs/" + f.sha);
     if (blob?.encoding !== "base64") continue;
     try {
