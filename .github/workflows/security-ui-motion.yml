@@ -49,6 +49,7 @@ jobs:
         with:
           python-version: "3.12"
 
+      # Keep the renderer's direct dependencies pinned in requirements/.
       - name: Install renderer
         run: python -m pip install --disable-pip-version-check -r requirements/security-ui-motion.txt
 
