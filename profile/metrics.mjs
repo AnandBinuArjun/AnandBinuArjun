@@ -74,7 +74,9 @@ export function analyse(d, previous = [], tools = []) {
     active: weekRows.filter((x) => x[1]).length,
     prior: null,
     peak: weekRows.slice().sort((a, b) => b[1] - a[1])[0],
-    created: repos.filter((r) => r.createdAt >= (weekRows[0]?.[0] || iso)).length,
+    created: repos.filter(
+      (r) => r.createdAt >= (weekRows[0]?.[0] || iso) && r.createdAt <= iso,
+    ).length,
     stars: null,
     releases: null,
     newTools: null,
