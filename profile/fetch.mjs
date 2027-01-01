@@ -63,12 +63,14 @@ const result = {
   stackRecords: dynamicStack?.enabled ? [] : undefined,
 };
 let after = null;
+let scannedRepositories = 0;
+const maxScanRepositories = Math.max(0, Math.min(20, dynamicStack?.maxRepositories ?? 4));
 do {
   const {
     user: { repositories: page },
   } = await query(
     `query($username:String!,$after:String){user(login:$username){
- repositories(first:20,after:$after,ownerAffiliations:[OWNER],privacy:PUBLIC){
+ repositories(first:20,after:$after,ownerAffiliations:[OWNER],privacy:PUBLIC,orderBy:{field:PUSHED_AT,direction:DESC}){
  nodes{id name nameWithOwner url homepageUrl description createdAt primaryLanguage{name} licenseInfo{spdxId} releases(first:20,orderBy:{field:CREATED_AT,direction:DESC}){totalCount nodes{publishedAt tagName}}
  issues(first:20,states:[CLOSED],orderBy:{field:UPDATED_AT,direction:DESC}){nodes{createdAt closedAt}} isArchived isPrivate pushedAt defaultBranchRef{target{oid ... on Commit{history(first:30){nodes{committedDate}}}}} stargazerCount forkCount isFork languages(first:50){${langFields}}} pageInfo{hasNextPage endCursor}}}}`,
     { username, after },
@@ -76,7 +78,11 @@ do {
   for (const repo of page.nodes) {
     result.repos++;
     result.stars += repo.stargazerCount;
-    const include = dynamicStack?.enabled && eligible(repo, dynamicStack);
+    const include =
+      dynamicStack?.enabled &&
+      scannedRepositories < maxScanRepositories &&
+      eligible(repo, dynamicStack);
+    if (include) scannedRepositories++;
     if (repo.isFork && !include) continue;
     if (!repo.isFork) result.forks += repo.forkCount;
     const languages = {};
@@ -131,7 +137,7 @@ do {
     });
     if (include) {
       repo.pinned = pinned.has(repo.id);
-      const record = await scanRepository(repo, languages, token, retry);
+      const record = await scanRepository(repo, languages, token, retry, dynamicStack);
       result.repositories.at(-1).files = record.files;
       result.repositories.at(-1).signals = record.signals;
       result.stackRecords.push(record);
