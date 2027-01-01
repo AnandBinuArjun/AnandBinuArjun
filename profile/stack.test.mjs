@@ -192,3 +192,43 @@ test("repository evidence scanning respects API request budgets", async () => {
   assert.equal(result.signals.partial, true);
   assert.deepEqual(result.tech, { React: 1 });
 });
+
+test("repository blobs use GraphQL while the recursive tree uses one REST request", async () => {
+  const restCalls = [];
+  const graphCalls = [];
+  const tree = [
+    { path: "README.md", type: "blob", mode: "100644", size: 40, sha: "readme" },
+    { path: "docs/SECURITY.md", type: "blob", mode: "100644", size: 40, sha: "security" },
+    { path: "package.json", type: "blob", mode: "100644", size: 40, sha: "package" },
+  ];
+  const fakeRest = async (url) => {
+    restCalls.push(url);
+    return Response.json({ tree });
+  };
+  const fakeGraphql = async (query, variables) => {
+    graphCalls.push(variables.expression);
+    return {
+      repository: {
+        object: {
+          text: '{"dependencies":{"react":"*"}}',
+          isBinary: false,
+        },
+      },
+    };
+  };
+  const result = await scanRepository(
+    {
+      nameWithOwner: "owner/repo",
+      defaultBranchRef: { target: { oid: "abc" } },
+    },
+    {},
+    "fixture",
+    fakeRest,
+    { maxFilesPerRepository: 1, maxManifestsPerRepository: 1 },
+    fakeGraphql,
+  );
+  assert.equal(restCalls.length, 1);
+  assert.deepEqual(graphCalls, ["HEAD:README.md", "HEAD:package.json"]);
+  assert.deepEqual(result.tech, { React: 1 });
+  assert.equal(result.signals.partial, true);
+});
