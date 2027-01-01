@@ -177,7 +177,7 @@ export async function documents(c, d, info) {
     ]),
     "## Scan scope",
     (d.repositories || []).filter((r) => r.signals).length +
-      " public repository file sets checked. Up to 64 selected files per project. A missing result does not imply the absence of a control or rule.",
+      " public repository file sets checked. Up to 6 evidence files and 2 dependency manifests per selected project. A missing result does not imply the absence of a control or rule.",
     ...d.repositories
       .filter((r) => r.signals?.partial)
       .map((r) => "- Partial scan · " + r.name),

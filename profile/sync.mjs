@@ -182,11 +182,11 @@ export async function avatar(c, p, dir) {
     .toFile(new URL("avatar.png", dir).pathname);
   return "data/avatar.png";
 }
-export async function enrich(c, d, query, token) {
+export async function enrich(c, d, query) {
   const selected = choose(c, d);
   for (const r of selected) {
     const { node } = await query(
-      "query($id:ID!){node(id:$id){... on Repository{issues(states:OPEN){totalCount} latestRelease{tagName} repositoryTopics(first:3){nodes{topic{name}}} defaultBranchRef{target{... on Commit{history(first:30){nodes{committedDate}}}}}}}}",
+      "query($id:ID!){node(id:$id){... on Repository{issues(states:OPEN){totalCount} latestRelease{tagName} repositoryTopics(first:3){nodes{topic{name}}} defaultBranchRef{target{... on Commit{history(first:30){nodes{committedDate}} statusCheckRollup{state}}}}}}}",
       { id: r.id },
     );
     r.issues = node.issues.totalCount;
@@ -196,16 +196,9 @@ export async function enrich(c, d, query, token) {
       node.defaultBranchRef?.target?.history?.nodes.map((n) =>
         n.committedDate.slice(0, 10),
       ) || [];
-    const run = await retry(
-      "https://api.github.com/repos/" +
-        r.nameWithOwner +
-        "/actions/runs?per_page=1",
-      { headers: { Authorization: "Bearer " + token } },
-    );
-    if (run.ok) {
-      const last = (await run.json()).workflow_runs?.[0];
-      r.ci = last?.conclusion || last?.status || "None";
-    }
+    r.ci =
+      node.defaultBranchRef?.target?.statusCheckRollup?.state?.toLowerCase() ||
+      "none";
   }
   // Link checks are restricted to explicitly configured public sites. No API token is sent.
   if (c.sync.linkChecks) {

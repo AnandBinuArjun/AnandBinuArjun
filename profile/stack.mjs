@@ -147,25 +147,6 @@ export const eligible = (r, opt) =>
   !r.isPrivate &&
   !(opt.excludeForks && r.isFork) &&
   !(opt.excludeArchived && r.isArchived);
-
-// Bound repository scans to the strongest public candidates instead of walking
-// every public repository on every refresh.
-export function scanCandidates(repositories, pinned, opt, priorityNames = new Set()) {
-  const limit = Math.max(1, Math.min(20, Number(opt.maxRepositories) || 8));
-  return repositories
-    .filter((r) => eligible(r, opt) && r.oid)
-    .sort((a, b) => {
-      const priority = (name) => priorityNames.has(name.toLowerCase()) ? 1 : 0;
-      return (
-        priority(b.name) - priority(a.name) ||
-        Number(pinned.has(b.id)) - Number(pinned.has(a.id)) ||
-        String(b.pushedAt || "").localeCompare(String(a.pushedAt || "")) ||
-        (b.stars || 0) - (a.stars || 0) ||
-        a.name.localeCompare(b.name)
-      );
-    })
-    .slice(0, limit);
-}
 export function evidence(r, languages = {}) {
   const tech = {};
   for (const [raw, bytes] of Object.entries(languages)) {
@@ -335,12 +316,41 @@ export function selectStack(config, records, now = Date.now()) {
 }
 
 // Read public source metadata as data only. Never run commands from a project.
-export async function scanRepository(repo, languages, token, request = fetch, limits = {}) {
+export async function scanRepository(
+  repo,
+  languages,
+  token,
+  request = fetch,
+  options = {},
+  graphql,
+) {
   const record = evidence(repo, languages);
   const sha = repo.defaultBranchRef?.target?.oid;
   if (!sha) return record;
   const base = "https://api.github.com/repos/" + repo.nameWithOwner + "/git/";
+  const maxFiles = Math.min(64, Math.max(1, options.maxFilesPerRepository ?? 6));
+  const maxManifests = Math.min(16, Math.max(1, options.maxManifestsPerRepository ?? 2));
   async function get(path) {
+    const blobMatch = path.match(/^blobs\/(.+)$/);
+    if (blobMatch && graphql) {
+      const file = bySha.get(blobMatch[1]);
+      if (!file) return null;
+      const [owner, name] = repo.nameWithOwner.split("/");
+      const data = await graphql(
+        `query($owner:String!,$name:String!,$expression:String!){
+          repository(owner:$owner,name:$name){
+            object(expression:$expression){... on Blob{text isBinary}}
+          }
+        }`,
+        { owner, name, expression: "HEAD:" + file.path },
+      );
+      const blob = data.repository?.object;
+      if (!blob || blob.isBinary || typeof blob.text !== "string") return null;
+      return {
+        encoding: "base64",
+        content: Buffer.from(blob.text, "utf8").toString("base64"),
+      };
+    }
     const res = await request(base + path, {
       headers: {
         Authorization: "Bearer " + token,
@@ -364,9 +374,59 @@ export async function scanRepository(repo, languages, token, request = fetch, li
       );
     return res.json();
   }
-  const listing = await get("trees/" + sha + "?recursive=1");
+  let listing;
+  if (graphql) {
+    const [owner, name] = repo.nameWithOwner.split("/");
+    let directories = 0;
+    let truncated = false;
+    async function readTree(expression, prefix = "") {
+      if (++directories > (options.maxDirectoriesPerRepository ?? 80)) {
+        truncated = true;
+        return [];
+      }
+      const data = await graphql(
+        `query($owner:String!,$name:String!,$expression:String!){
+          repository(owner:$owner,name:$name){
+            object(expression:$expression){
+              ... on Commit { tree { entries { name type oid mode object { ... on Blob { byteSize } } } } }
+              ... on Tree { entries { name type oid mode object { ... on Blob { byteSize } } } }
+            }
+          }
+        }`,
+        { owner, name, expression },
+      );
+      const object = data.repository?.object;
+      if (!object) {
+        truncated = true;
+        return [];
+      }
+      const entries = object.tree?.entries ?? object.entries ?? [];
+      const rows = [];
+      for (const entry of entries) {
+        const path = prefix ? prefix + "/" + entry.name : entry.name;
+        if (entry.type === "TREE") {
+          rows.push(...(await readTree("HEAD:" + path, path)));
+        } else if (entry.type === "BLOB") {
+          rows.push({
+            path,
+            type: "blob",
+            mode: entry.mode || "100644",
+            size: entry.object?.byteSize ?? 0,
+            sha: entry.oid,
+          });
+        }
+      }
+      return rows;
+    }
+    listing = { tree: await readTree("HEAD"), truncated };
+  } else {
+    listing = await get("trees/" + sha + "?recursive=1");
+  }
   if (!listing) return record;
   const { tree, truncated } = listing;
+  const bySha = new Map(
+    tree.filter((f) => f.type === "blob").map((f) => [f.sha, f]),
+  );
   if (truncated) console.warn("Partial tree: " + repo.name);
   const paths = new Set(
     tree
@@ -377,7 +437,7 @@ export async function scanRepository(repo, languages, token, request = fetch, li
     record.files = Object.fromEntries(
       indicators.map((path) => [path, paths.has(path)]),
     );
-  record.signals = await collect(tree, get, limits.maxSignalFiles ?? 24);
+  record.signals = await collect(tree, get, maxFiles);
   record.signals.partial ||= !!truncated;
   const manifests = [];
   for (const f of tree) {
@@ -389,10 +449,10 @@ export async function scanRepository(repo, languages, token, request = fetch, li
       a.path.split("/").length - b.path.split("/").length ||
       a.path.localeCompare(b.path),
   );
-  const manifestLimit = Math.max(0, Math.min(16, limits.maxManifestFiles ?? 8));
-  if (manifests.length > manifestLimit)
+  if (manifests.length > maxManifests) record.signals.partial = true;
+  if (manifests.length > maxManifests)
     console.warn("Manifest limit reached for " + repo.name);
-  for (const f of manifests.slice(0, manifestLimit)) {
+  for (const f of manifests.slice(0, maxManifests)) {
     const blob = await get("blobs/" + f.sha);
     if (blob?.encoding !== "base64") continue;
     try {

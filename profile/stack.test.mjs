@@ -6,7 +6,6 @@ import {
   eligible,
   selectStack,
   scanRepository,
-  scanCandidates,
 } from "./stack.mjs";
 const options = {
   enabled: true,
@@ -154,34 +153,99 @@ test("unavailable source preserves languages without reporting absent controls",
   }), /budget/);
 });
 
-test("bounded scan candidates prioritise showcase and pinned repositories", () => {
-  const repos = [
-    { id: "old", name: "old", oid: "1", pushedAt: "2024-01-01", stars: 500 },
-    { id: "pinned", name: "pinned", oid: "2", pushedAt: "2025-01-01", stars: 1 },
-    { id: "showcase", name: "showcase", oid: "3", pushedAt: "2025-06-01", stars: 1 },
-    { id: "fresh", name: "fresh", oid: "4", pushedAt: "2026-12-26", stars: 2 },
-    { id: "fork", name: "fork", oid: "5", isFork: true, pushedAt: "2026-12-27" },
-    { id: "archived", name: "archived", oid: "6", isArchived: true, pushedAt: "2026-12-27" },
-    { id: "private", name: "private", oid: "7", isPrivate: true, pushedAt: "2026-12-27" },
-  ];
-  const selected = scanCandidates(
-    repos,
-    new Set(["pinned"]),
-    { ...options, maxRepositories: 3 },
-    new Set(["showcase"]),
+test("repository evidence scanning respects API request budgets", async () => {
+  const calls = [];
+  const tree = [
+    ["README.md", 0],
+    ["docs/ATTACK_COVERAGE.md", 1],
+    ["detections/rules/example.yml", 2],
+    ["package.json", 3],
+    ["requirements.txt", 4],
+    ["pyproject.toml", 5],
+  ].map(([path, i]) => ({
+    path,
+    type: "blob",
+    mode: "100644",
+    size: 50,
+    sha: String(i),
+  }));
+  const fake = async (url) => {
+    calls.push(url);
+    if (calls.length === 1) return Response.json({ tree });
+    return Response.json({
+      encoding: "base64",
+      content: Buffer.from('{"dependencies":{"react":"*"}}').toString("base64"),
+    });
+  };
+  const result = await scanRepository(
+    {
+      name: "example",
+      nameWithOwner: "owner/example",
+      defaultBranchRef: { target: { oid: "abc" } },
+    },
+    {},
+    "fixture",
+    fake,
+    { maxFilesPerRepository: 1, maxManifestsPerRepository: 1 },
   );
-  assert.deepEqual(selected.map((r) => r.name), ["showcase", "pinned", "fresh"]);
+  assert.equal(calls.length, 3);
+  assert.equal(result.signals.partial, true);
+  assert.deepEqual(result.tech, { Python: 1, React: 1 });
 });
 
-test("scan candidate limit is capped and ignores repositories without a default-branch SHA", () => {
-  const repos = Array.from({ length: 30 }, (_, i) => ({
-    id: String(i),
-    name: "repo-" + i,
-    oid: i === 29 ? undefined : "sha-" + i,
-    pushedAt: "2026-12-" + String((i % 27) + 1).padStart(2, "0"),
-  }));
-  assert.equal(
-    scanCandidates(repos, new Set(), { ...options, maxRepositories: 100 }).length,
-    20,
+test("repository tree and blob reads use GraphQL without REST", async () => {
+  const restCalls = [];
+  const graphCalls = [];
+  const tree = [
+    { path: "README.md", type: "blob", mode: "100644", size: 40, sha: "readme" },
+    { path: "SECURITY.md", type: "blob", mode: "100644", size: 40, sha: "security" },
+    { path: "package.json", type: "blob", mode: "100644", size: 40, sha: "package" },
+  ];
+  const fakeRest = async (url) => {
+    restCalls.push(url);
+    return Response.json({ tree });
+  };
+  const fakeGraphql = async (query, variables) => {
+    graphCalls.push(variables.expression);
+    if (variables.expression === "HEAD") {
+      return {
+        repository: {
+          object: {
+            tree: {
+              entries: tree.map((file) => ({
+                name: file.path,
+                type: "BLOB",
+                oid: file.sha,
+                mode: file.mode,
+                object: { byteSize: file.size },
+              })),
+            },
+          },
+        },
+      };
+    }
+    return {
+      repository: {
+        object: {
+          text: '{"dependencies":{"react":"*"}}',
+          isBinary: false,
+        },
+      },
+    };
+  };
+  const result = await scanRepository(
+    {
+      nameWithOwner: "owner/repo",
+      defaultBranchRef: { target: { oid: "abc" } },
+    },
+    {},
+    "fixture",
+    fakeRest,
+    { maxFilesPerRepository: 1, maxManifestsPerRepository: 1 },
+    fakeGraphql,
   );
+  assert.equal(restCalls.length, 0);
+  assert.deepEqual(graphCalls, ["HEAD", "HEAD:README.md", "HEAD:package.json"]);
+  assert.deepEqual(result.tech, { React: 1 });
+  assert.equal(result.signals.partial, true);
 });

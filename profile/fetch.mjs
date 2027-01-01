@@ -6,7 +6,7 @@ const config = JSON.parse(
 );
 const asOf = new Date().toISOString().slice(0, 10);
 const year = Number(asOf.slice(0, 4));
-import { eligible, scanCandidates, scanRepository } from "./stack.mjs";
+import { eligible, scanRepository } from "./stack.mjs";
 import { readFile, mkdir, writeFile, rename } from "node:fs/promises";
 const token = process.env.GITHUB_TOKEN;
 if (!token) {
@@ -63,12 +63,15 @@ const result = {
   stackRecords: dynamicStack?.enabled ? [] : undefined,
 };
 let after = null;
+// Scan the most recently pushed eligible projects within a bounded REST API budget.
+let scannedRepositories = 0;
+const maxScanRepositories = Math.max(0, Math.min(20, dynamicStack?.maxRepositories ?? 4));
 do {
   const {
     user: { repositories: page },
   } = await query(
     `query($username:String!,$after:String){user(login:$username){
- repositories(first:20,after:$after,ownerAffiliations:[OWNER],privacy:PUBLIC){
+ repositories(first:20,after:$after,ownerAffiliations:[OWNER],privacy:PUBLIC,orderBy:{field:PUSHED_AT,direction:DESC}){
  nodes{id name nameWithOwner url homepageUrl description createdAt primaryLanguage{name} licenseInfo{spdxId} releases(first:20,orderBy:{field:CREATED_AT,direction:DESC}){totalCount nodes{publishedAt tagName}}
  issues(first:20,states:[CLOSED],orderBy:{field:UPDATED_AT,direction:DESC}){nodes{createdAt closedAt}} isArchived isPrivate pushedAt defaultBranchRef{target{oid ... on Commit{history(first:30){nodes{committedDate}}}}} stargazerCount forkCount isFork languages(first:50){${langFields}}} pageInfo{hasNextPage endCursor}}}}`,
     { username, after },
@@ -76,7 +79,11 @@ do {
   for (const repo of page.nodes) {
     result.repos++;
     result.stars += repo.stargazerCount;
-    const include = dynamicStack?.enabled && eligible(repo, dynamicStack);
+    const include =
+      dynamicStack?.enabled &&
+      scannedRepositories < maxScanRepositories &&
+      eligible(repo, dynamicStack);
+    if (include) scannedRepositories++;
     if (repo.isFork && !include) continue;
     if (!repo.isFork) result.forks += repo.forkCount;
     const languages = {};
@@ -129,37 +136,16 @@ do {
           (n) => (Date.parse(n.closedAt) - Date.parse(n.createdAt)) / 3600000,
         ),
     });
+    if (include) {
+      repo.pinned = pinned.has(repo.id);
+      const record = await scanRepository(repo, languages, token, retry, dynamicStack, query);
+      result.repositories.at(-1).files = record.files;
+      result.repositories.at(-1).signals = record.signals;
+      result.stackRecords.push(record);
+    }
   }
   after = page.pageInfo.hasNextPage ? page.pageInfo.endCursor : null;
 } while (after);
-if (dynamicStack?.enabled) {
-  const priorityNames = new Set(
-    (config.review?.showcase || []).map((item) => String(item[2]).toLowerCase()),
-  );
-  const candidates = scanCandidates(
-    result.repositories,
-    pinned,
-    dynamicStack,
-    priorityNames,
-  );
-  for (const repo of candidates) {
-    repo.pinned = pinned.has(repo.id);
-    const input = {
-      ...repo,
-      defaultBranchRef: repo.oid ? { target: { oid: repo.oid } } : null,
-    };
-    const record = await scanRepository(
-      input,
-      repo.languages,
-      token,
-      retry,
-      dynamicStack,
-    );
-    repo.files = record.files;
-    repo.signals = record.signals;
-    result.stackRecords.push(record);
-  }
-}
 const dir = new URL("data/", import.meta.url);
 await mkdir(dir, { recursive: true });
 result.asOf = asOf;
@@ -225,7 +211,7 @@ result.allPR = stats.all.issueCount;
 result.merged = stats.merged.issueCount;
 result.external = stats.external.issueCount;
 await refreshMatrix(config, result, query);
-await enrich(config, result, query, token);
+await enrich(config, result, query);
 result.avatar = await avatar(config, user, dir);
 
 await writeFile(new URL("github.tmp", dir), JSON.stringify(result, null, 2));
