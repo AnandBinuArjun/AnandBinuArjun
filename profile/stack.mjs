@@ -396,7 +396,11 @@ export async function scanRepository(
         { owner, name, expression },
       );
       const object = data.repository?.object;
-      const entries = object?.tree?.entries ?? object?.entries ?? [];
+      if (!object) {
+        truncated = true;
+        return [];
+      }
+      const entries = object.tree?.entries ?? object.entries ?? [];
       const rows = [];
       for (const entry of entries) {
         const path = prefix ? prefix + "/" + entry.name : entry.name;
