@@ -2,9 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { analyse } from "./metrics.mjs";
 
-function fixture(days, repositories = []) {
+function fixture(days, repositories = [], asOf = days.at(-1)[0]) {
   return {
-    asOf: days.at(-1)[0],
+    asOf,
     days,
     repositories,
     languages: {},
@@ -72,13 +72,17 @@ test("weekly new-repository count excludes pre-window and future creation dates"
 
 test("weekly metrics use the exact seven UTC calendar dates and zero-fill gaps", () => {
   const result = analyse(
-    fixture([
-      ["2026-12-25", 99],
-      ["2026-12-26", 2],
-      ["2026-12-28", 3],
-      ["2026-12-31", 5],
-      ["2027-01-02", 500],
-    ]),
+    fixture(
+      [
+        ["2026-12-25", 99],
+        ["2026-12-26", 2],
+        ["2026-12-28", 3],
+        ["2026-12-31", 5],
+        ["2027-01-02", 500],
+      ],
+      [],
+      "2027-01-01",
+    ),
   );
   assert.equal(result.weekly.total, 10);
   assert.equal(result.weekly.active, 3);
