@@ -63,6 +63,7 @@ const result = {
   stackRecords: dynamicStack?.enabled ? [] : undefined,
 };
 let after = null;
+// Scan the most recently pushed eligible projects within a bounded REST API budget.
 let scannedRepositories = 0;
 const maxScanRepositories = Math.max(0, Math.min(20, dynamicStack?.maxRepositories ?? 4));
 do {
