@@ -6,20 +6,23 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: profile-3d-main
-  cancel-in-progress: true
+  group: profile-main-publisher
+  cancel-in-progress: false
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   build:
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     name: Generate profile dashboard and real 3D contribution city
 
     steps:
       - name: Checkout profile repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
 
       - name: Generate live developer dashboard
         env:
@@ -30,7 +33,7 @@ jobs:
         run: rm -f profile-3d-contrib/profile-night-view.svg
 
       - name: Generate real 3D contribution profile
-        uses: yoshi389111/github-profile-3d-contrib@0.7.1
+        uses: yoshi389111/github-profile-3d-contrib@fd54cf20784ed9a86dc7be48bb5eb1f74e92b4f8 # 0.7.1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           USERNAME: ${{ github.repository_owner }}
@@ -68,7 +71,7 @@ jobs:
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
-          git add -A .
+          git add README.md profile-3d-contrib/
           if git diff --cached --quiet; then
             echo "No generated changes."
           else
