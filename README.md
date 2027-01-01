@@ -102,7 +102,7 @@
 <details><summary><strong>08  ·  Monthly and annual Wrapped</strong></summary>
 
 <p align="center">
-<a href="profile/exports/month.png"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/wrapped-month-dark.svg"><img loading="lazy" src="profile/cards/wrapped-month-light.svg" width="49%" alt="2027-01 · 0 contributions · Active days 0 · New repositories 0 · Peak day 2027-01-01 · Previous year to date 0 · Net stars 0 · Net releases 0"></picture></a> <a href="profile/exports/year.png"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/wrapped-year-dark.svg"><img loading="lazy" src="profile/cards/wrapped-year-light.svg" width="49%" alt="2027 · 0 contributions · Active days 0 · New repositories 0 · Peak day 2027-01-01 · Previous year to date 0 · Net stars 0 · Net releases 0"></picture></a><br>
+<a href="profile/exports/week.png"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/wrapped-week-dark.svg"><img loading="lazy" src="profile/cards/wrapped-week-light.svg" width="32%" alt="Last 7 days · weekly GitHub contribution summary"></picture></a> <a href="profile/exports/month.png"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/wrapped-month-dark.svg"><img loading="lazy" src="profile/cards/wrapped-month-light.svg" width="32%" alt="Monthly GitHub contribution summary"></picture></a> <a href="profile/exports/year.png"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/wrapped-year-dark.svg"><img loading="lazy" src="profile/cards/wrapped-year-light.svg" width="32%" alt="Annual GitHub contribution summary"></picture></a><br>
 </p>
 
 </details>
