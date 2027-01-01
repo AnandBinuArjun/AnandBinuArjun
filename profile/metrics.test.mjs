@@ -69,3 +69,40 @@ test("weekly new-repository count excludes pre-window and future creation dates"
   );
   assert.equal(result.weekly.created, 1);
 });
+
+test("weekly metrics use the exact seven UTC calendar dates and zero-fill gaps", () => {
+  const result = analyse(
+    fixture([
+      ["2026-12-25", 99],
+      ["2026-12-26", 2],
+      ["2026-12-28", 3],
+      ["2026-12-31", 5],
+      ["2027-01-02", 500],
+    ]),
+  );
+  assert.equal(result.weekly.total, 10);
+  assert.equal(result.weekly.active, 3);
+  assert.deepEqual(result.weekly.peak, ["2026-12-31", 5]);
+});
+
+test("weekly new-repository counts exclude pre-window and future dates", () => {
+  const result = analyse(
+    fixture(
+      [
+        ["2026-12-26", 1],
+        ["2026-12-27", 0],
+        ["2026-12-28", 1],
+        ["2026-12-29", 0],
+        ["2026-12-30", 1],
+        ["2026-12-31", 1],
+        ["2027-01-01", 1],
+      ],
+      [
+        { isFork: false, createdAt: "2026-12-25" },
+        { isFork: false, createdAt: "2026-12-29" },
+        { isFork: false, createdAt: "2027-01-02" },
+      ],
+    ),
+  );
+  assert.equal(result.weekly.created, 1);
+});
