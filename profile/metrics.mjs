@@ -66,6 +66,18 @@ export function analyse(d, previous = [], tools = []) {
         : null,
     };
   }
+  const weekRows = days.slice(-7);
+  const weekly = {
+    prefix: "last 7 days",
+    total: sum(weekRows),
+    active: weekRows.filter((x) => x[1]).length,
+    prior: null,
+    peak: weekRows.slice().sort((a, b) => b[1] - a[1])[0],
+    created: repos.filter((r) => r.createdAt >= (weekRows[0]?.[0] || iso)).length,
+    stars: null,
+    releases: null,
+    newTools: null,
+  };
   return {
     months,
     totals,
@@ -96,6 +108,7 @@ export function analyse(d, previous = [], tools = []) {
     baseline,
     annual: period(year),
     monthly: period(month),
+    weekly,
     accept: d.allPR ? Math.round((100 * d.merged) / d.allPR) + "%" : "—",
   };
 }
