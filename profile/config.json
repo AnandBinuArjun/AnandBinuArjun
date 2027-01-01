@@ -212,9 +212,9 @@
       "PowerShell"
     ],
     "exclude": [],
-    "maxRepositories": 8,
-    "maxSignalFiles": 24,
-    "maxManifestFiles": 8
+    "maxRepositories": 4,
+    "maxFilesPerRepository": 6,
+    "maxManifestsPerRepository": 2
   },
   "sync": {
     "avatar": true,
