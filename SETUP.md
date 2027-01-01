@@ -93,3 +93,5 @@ Generated publisher workflows are configured to write assets only on `main`. Pul
 ## Profile data API budget
 
 The dynamic stack scanner inspects the four most recently pushed eligible public repositories, up to six evidence files and two dependency manifests per repository. This bounds REST API usage while keeping the stack evidence-based. If the GitHub Actions token still reaches a rate limit, add a fine-grained or classic read-only token with access to public repositories as the repository secret `PROFILE_TOKEN`; workflows prefer it and fall back to `GITHUB_TOKEN`.
+
+The profile refresh uses GraphQL for cross-repository tree/blob evidence and bounded REST fallback.
