@@ -1,6 +1,6 @@
 # Security Policy
 
-Last reviewed: 2027-01-01.
+Last reviewed: 2027-01-01. CI checks dependency advisories, generated assets, and publisher script syntax.
 
 ## Reporting a vulnerability
 
