@@ -89,3 +89,7 @@ Review `SECURITY.md` before reporting or handling vulnerabilities. The repositor
 
 
 Generated publisher workflows are configured to write assets only on `main`. Pull-request branches run validation without committing generated output.
+
+## Profile data API budget
+
+The dynamic stack scanner inspects the four most recently pushed eligible public repositories, up to six evidence files and two dependency manifests per repository. This bounds REST API usage while keeping the stack evidence-based. If the GitHub Actions token still reaches a rate limit, add a fine-grained or classic read-only token with access to public repositories as the repository secret `PROFILE_TOKEN`; workflows prefer it and fall back to `GITHUB_TOKEN`.
