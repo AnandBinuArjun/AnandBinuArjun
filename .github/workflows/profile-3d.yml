@@ -10,7 +10,7 @@ on:
       - "scripts/generate-dashboard.py"
 
 concurrency:
-  group: ${{ github.ref == 'refs/heads/main' && 'profile-main-publisher' || format('{0}-{1}', github.ref, github.workflow) }}
+  group: ${{ format('{0}-{1}', github.ref, github.workflow) }}
   cancel-in-progress: false
 
 permissions:
