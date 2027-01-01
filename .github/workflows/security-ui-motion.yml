@@ -76,4 +76,6 @@ jobs:
             exit 0
           fi
           git commit -m "chore: refresh animated security UI panels"
-          git push
+          git fetch origin "refs/heads/${GITHUB_REF_NAME}:refs/remotes/origin/${GITHUB_REF_NAME}"
+          git rebase "refs/remotes/origin/${GITHUB_REF_NAME}"
+          git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
