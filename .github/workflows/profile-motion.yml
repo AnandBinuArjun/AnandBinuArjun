@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: profile-publisher-${{ github.ref }}
+  group: ${{ github.ref == 'refs/heads/main' && 'profile-main-publisher' || format('{0}-{1}', github.ref, github.workflow) }}
   cancel-in-progress: false
 
 jobs:
