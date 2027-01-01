@@ -33,6 +33,17 @@ jobs:
           USERNAME: ${{ github.repository_owner }}
         run: python3 scripts/generate-dashboard.py
 
+      - name: Validate live dashboard SVG
+        run: |
+          set -euo pipefail
+          test -s security-dashboard.svg
+          grep -q "<svg" security-dashboard.svg
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          ET.parse("security-dashboard.svg")
+          print("security-dashboard.svg: valid XML/SVG")
+          PY
+
       - name: Remove stale contribution fallback
         run: rm -f profile-3d-contrib/profile-night-view.svg
 
