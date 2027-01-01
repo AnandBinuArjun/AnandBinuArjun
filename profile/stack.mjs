@@ -374,7 +374,50 @@ export async function scanRepository(
       );
     return res.json();
   }
-  const listing = await get("trees/" + sha + "?recursive=1");
+  let listing;
+  if (graphql) {
+    const [owner, name] = repo.nameWithOwner.split("/");
+    let directories = 0;
+    let truncated = false;
+    async function readTree(expression, prefix = "") {
+      if (++directories > (options.maxDirectoriesPerRepository ?? 80)) {
+        truncated = true;
+        return [];
+      }
+      const data = await graphql(
+        `query($owner:String!,$name:String!,$expression:String!){
+          repository(owner:$owner,name:$name){
+            object(expression:$expression){
+              ... on Commit { tree { entries { name type oid mode object { ... on Blob { byteSize } } } } }
+              ... on Tree { entries { name type oid mode object { ... on Blob { byteSize } } } }
+            }
+          }
+        }`,
+        { owner, name, expression },
+      );
+      const object = data.repository?.object;
+      const entries = object?.tree?.entries ?? object?.entries ?? [];
+      const rows = [];
+      for (const entry of entries) {
+        const path = prefix ? prefix + "/" + entry.name : entry.name;
+        if (entry.type === "TREE") {
+          rows.push(...(await readTree("HEAD:" + path, path)));
+        } else if (entry.type === "BLOB") {
+          rows.push({
+            path,
+            type: "blob",
+            mode: entry.mode || "100644",
+            size: entry.object?.byteSize ?? 0,
+            sha: entry.oid,
+          });
+        }
+      }
+      return rows;
+    }
+    listing = { tree: await readTree("HEAD"), truncated };
+  } else {
+    listing = await get("trees/" + sha + "?recursive=1");
+  }
   if (!listing) return record;
   const { tree, truncated } = listing;
   const bySha = new Map(
