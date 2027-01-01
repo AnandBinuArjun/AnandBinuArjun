@@ -190,15 +190,15 @@ test("repository evidence scanning respects API request budgets", async () => {
   );
   assert.equal(calls.length, 3);
   assert.equal(result.signals.partial, true);
-  assert.deepEqual(result.tech, { React: 1 });
+  assert.deepEqual(result.tech, { Python: 1, React: 1 });
 });
 
-test("repository blobs use GraphQL while the recursive tree uses one REST request", async () => {
+test("repository tree and blob reads use GraphQL without REST", async () => {
   const restCalls = [];
   const graphCalls = [];
   const tree = [
     { path: "README.md", type: "blob", mode: "100644", size: 40, sha: "readme" },
-    { path: "docs/SECURITY.md", type: "blob", mode: "100644", size: 40, sha: "security" },
+    { path: "SECURITY.md", type: "blob", mode: "100644", size: 40, sha: "security" },
     { path: "package.json", type: "blob", mode: "100644", size: 40, sha: "package" },
   ];
   const fakeRest = async (url) => {
@@ -246,6 +246,6 @@ test("repository blobs use GraphQL while the recursive tree uses one REST reques
   );
   assert.equal(restCalls.length, 0);
   assert.deepEqual(graphCalls, ["HEAD", "HEAD:README.md", "HEAD:package.json"]);
-  assert.deepEqual(result.tech, { Python: 1, React: 1 });
+  assert.deepEqual(result.tech, { React: 1 });
   assert.equal(result.signals.partial, true);
 });
