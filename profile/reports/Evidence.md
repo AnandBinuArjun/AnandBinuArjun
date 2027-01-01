@@ -154,6 +154,8 @@ Repository snapshot through 2027-01-01. Commit samples cover up to 30 recent com
 
 - [Aegis](https://github.com/AnandBinuArjun/Aegis) · 0 / 0 / 0 / 0 / 0 / 15 / 0 / 0
 
+- [cyfra-mailsentinel](https://github.com/AnandBinuArjun/cyfra-mailsentinel) · 0 / 0 / 0 / 0 / 0 / 0 / 0 / 13
+
 - [cyfra](https://github.com/AnandBinuArjun/cyfra) · 0 / 0 / 0 / 0 / 0 / 2 / 3 / 2
 
 - [Cybertrace](https://github.com/AnandBinuArjun/Cybertrace) · 0 / 0 / 0 / 0 / 0 / 3 / 0 / 0
@@ -171,8 +173,6 @@ Repository snapshot through 2027-01-01. Commit samples cover up to 30 recent com
 - [CODEX-CYEBRSTIKE](https://github.com/AnandBinuArjun/CODEX-CYEBRSTIKE) · 0 / 0 / 0 / 0 / 0 / 0 / 0 / 1
 
 - [REDRECON-X](https://github.com/AnandBinuArjun/REDRECON-X) · 0 / 0 / 0 / 0 / 0 / 0 / 0 / 1
-
-- [cyfra-mailsentinel](https://github.com/AnandBinuArjun/cyfra-mailsentinel) · 0 / 0 / 0 / 0 / 0 / 0 / 0 / 1
 
 - [Cyber-RANGE-Enterprise](https://github.com/AnandBinuArjun/Cyber-RANGE-Enterprise) · 0 / 0 / 0 / 26 / 0 / 0 / 0 / 0
 
