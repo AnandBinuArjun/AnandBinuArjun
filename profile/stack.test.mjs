@@ -207,6 +207,23 @@ test("repository blobs use GraphQL while the recursive tree uses one REST reques
   };
   const fakeGraphql = async (query, variables) => {
     graphCalls.push(variables.expression);
+    if (variables.expression === "HEAD") {
+      return {
+        repository: {
+          object: {
+            tree: {
+              entries: tree.map((file) => ({
+                name: file.path,
+                type: "BLOB",
+                oid: file.sha,
+                mode: file.mode,
+                object: { byteSize: file.size },
+              })),
+            },
+          },
+        },
+      };
+    }
     return {
       repository: {
         object: {
@@ -227,8 +244,8 @@ test("repository blobs use GraphQL while the recursive tree uses one REST reques
     { maxFilesPerRepository: 1, maxManifestsPerRepository: 1 },
     fakeGraphql,
   );
-  assert.equal(restCalls.length, 1);
-  assert.deepEqual(graphCalls, ["HEAD:README.md", "HEAD:package.json"]);
+  assert.equal(restCalls.length, 0);
+  assert.deepEqual(graphCalls, ["HEAD", "HEAD:README.md", "HEAD:package.json"]);
   assert.deepEqual(result.tech, { React: 1 });
   assert.equal(result.signals.partial, true);
 });
