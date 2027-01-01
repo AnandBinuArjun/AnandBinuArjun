@@ -66,6 +66,7 @@ export function analyse(d, previous = [], tools = []) {
         : null,
     };
   }
+  // Keep the weekly view on the seven most recent UTC calendar days.
   const weekRows = days.slice(-7);
   const weekly = {
     prefix: "last 7 days",
