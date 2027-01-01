@@ -22,7 +22,7 @@ test("weekly metrics use exactly the latest seven calendar entries", () => {
     i + 1,
   ]);
   const result = analyse(fixture(days));
-  assert.equal(result.weekly.total, 7 + 8 + 9 + 10 + 11 + 12 + 13);
+  assert.equal(result.weekly.total, 4 + 5 + 6 + 7 + 8 + 9 + 10);
   assert.equal(result.weekly.active, 7);
   assert.deepEqual(result.weekly.peak, ["2026-12-31", 10]);
 });
