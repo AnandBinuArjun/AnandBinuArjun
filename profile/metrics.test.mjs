@@ -2,11 +2,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { analyse } from "./metrics.mjs";
 
-function fixture(days) {
+function fixture(days, repositories = []) {
   return {
     asOf: days.at(-1)[0],
     days,
-    repositories: [],
+    repositories,
     languages: {},
     stars: 0,
     repos: 0,
@@ -51,4 +51,20 @@ test("weekly metrics support fewer than seven available days", () => {
   assert.equal(result.weekly.total, 3);
   assert.equal(result.weekly.active, 1);
   assert.deepEqual(result.weekly.peak, ["2027-01-01", 3]);
+});
+
+test("weekly new-repository count excludes repositories created before the window", () => {
+  const result = analyse(
+    fixture(
+      Array.from({ length: 10 }, (_, i) => [
+        `2026-12-${String(i + 22).padStart(2, "0")}`,
+        1,
+      ]),
+      [
+        { isFork: false, createdAt: "2026-12-24" },
+        { isFork: false, createdAt: "2026-12-29" },
+      ],
+    ),
+  );
+  assert.equal(result.weekly.created, 1);
 });
