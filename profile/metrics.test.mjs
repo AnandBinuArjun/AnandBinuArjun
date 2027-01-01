@@ -63,6 +63,7 @@ test("weekly new-repository count excludes repositories created before the windo
       [
         { isFork: false, createdAt: "2026-12-24" },
         { isFork: false, createdAt: "2026-12-29" },
+        { isFork: false, createdAt: "2027-01-02" },
       ],
     ),
   );
