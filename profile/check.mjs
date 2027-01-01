@@ -2,9 +2,9 @@ import { SaxesParser } from "saxes";
 import { readFileSync, readdirSync } from "node:fs";
 import assert from "node:assert/strict";
 const files = readdirSync("profile/cards").filter((f) => f.endsWith(".svg"));
-assert.equal(files.length, 154);
+assert.equal(files.length, 156);
 const readme = readFileSync("README.md", "utf8");
-assert.equal(readme.match(/<img [^>]*alt="[^"]+"/g).length, 77);
+assert.equal(readme.match(/<img [^>]*alt="[^"]+"/g).length, 78);
 for (const file of files) {
   const svg = readFileSync("profile/cards/" + file, "utf8");
   const parser = new SaxesParser({ xmlns: true });
@@ -50,7 +50,7 @@ for (const [name, expected] of Object.entries(fixtures)) {
     image.length;
   assert(mean < 6, "Artwork regression in " + name);
 }
-for (const file of ["month", "year"]) {
+for (const file of ["week", "month", "year"]) {
   const meta = await sharp("profile/exports/" + file + ".png").metadata();
   assert(meta.width === 1080 && meta.height === 1350);
 }
