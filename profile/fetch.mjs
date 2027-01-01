@@ -211,7 +211,7 @@ result.allPR = stats.all.issueCount;
 result.merged = stats.merged.issueCount;
 result.external = stats.external.issueCount;
 await refreshMatrix(config, result, query);
-await enrich(config, result, query, token);
+await enrich(config, result, query);
 result.avatar = await avatar(config, user, dir);
 
 await writeFile(new URL("github.tmp", dir), JSON.stringify(result, null, 2));
