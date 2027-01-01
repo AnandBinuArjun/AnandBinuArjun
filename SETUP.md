@@ -86,3 +86,6 @@ Pull requests run a read-only CI workflow that installs the exact npm lockfile, 
 Python animation dependencies are pinned in `requirements/profile-motion.txt` and `requirements/security-ui-motion.txt`. Update those pins deliberately and validate generated GIFs before merging. Third-party GitHub Actions should use full commit-SHA references; update the SHA only after verifying the intended release.
 
 Review `SECURITY.md` before reporting or handling vulnerabilities. The repository currently has no license; choose and add one only after deciding the reuse terms. The CV PDF is publicly accessible from this repository, so review its contents and metadata before publishing changes.
+
+
+Generated publisher workflows are configured to write assets only on `main`. Pull-request branches run validation without committing generated output.

@@ -1,5 +1,7 @@
 # Security Policy
 
+Last reviewed: 2027-01-01. CI checks dependency advisories, generated assets, and publisher script syntax. Generated publishers retry concurrent pushes and fail closed on content conflicts.
+
 ## Reporting a vulnerability
 
 Please do not publish vulnerability details in a public issue or pull request.

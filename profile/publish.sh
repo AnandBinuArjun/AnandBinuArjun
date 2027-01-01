@@ -8,14 +8,27 @@ if git diff --cached --quiet; then exit 0; fi
 git commit -m "Refresh profile cards"
 branch=$(git branch --show-current)
 test -n "$branch"
-git fetch origin "refs/heads/$branch:refs/remotes/origin/$branch"
-if ! git rebase "refs/remotes/origin/$branch"; then
-  git rebase --abort || true
-  echo "::error::Generated profile commit conflicts with newer branch changes; refusing to overwrite them."
+published=false
+for attempt in 1 2 3; do
+  git fetch origin "refs/heads/$branch:refs/remotes/origin/$branch"
+  if ! git rebase "refs/remotes/origin/$branch"; then
+    git rebase --abort || true
+    echo "::error::Generated profile commit conflicts with newer branch changes; refusing to overwrite them."
+    exit 1
+  fi
+  candidate=$(git rev-parse HEAD)
+  if git push origin "HEAD:refs/heads/$branch"; then
+    published=true
+    break
+  fi
+  if [[ "$attempt" -lt 3 ]]; then
+    echo "::warning::Another publisher advanced $branch; retrying rebase ($attempt/3)."
+  fi
+done
+if [[ "$published" != "true" ]]; then
+  echo "::error::Could not publish generated profile files after three rebase attempts."
   exit 1
 fi
-candidate=$(git rev-parse HEAD)
-git push origin "HEAD:refs/heads/$branch"
 # Inspect the committed output in isolation. No untracked cache or build files.
 verify=$(mktemp -d)
 trap 'git worktree remove --force "$verify" 2>/dev/null || true' EXIT

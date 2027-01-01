@@ -4,6 +4,7 @@ on:
     - cron: '17 3 * * *'
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - 'profile/**'
       - '!profile/cards/**'
@@ -16,7 +17,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: ${{ github.ref == 'refs/heads/main' && 'profile-main-publisher' || format('{0}-{1}', github.ref, github.workflow) }}
+  group: ${{ format('{0}-{1}', github.ref, github.workflow) }}
   cancel-in-progress: false
 jobs:
   refresh:
@@ -26,6 +27,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.ref_name }}
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24

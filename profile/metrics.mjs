@@ -66,8 +66,14 @@ export function analyse(d, previous = [], tools = []) {
         : null,
     };
   }
-  // Keep the weekly view on the seven most recent UTC calendar days.
-  const weekRows = days.slice(-7);
+  // Build an exact seven-calendar-day UTC window, filling missing dates with zero.
+  const end = new Date(`${iso}T00:00:00.000Z`);
+  const weekRows = Array.from({ length: 7 }, (_, index) => {
+    const date = new Date(end);
+    date.setUTCDate(end.getUTCDate() - (6 - index));
+    const key = date.toISOString().slice(0, 10);
+    return [key, days.find(([day]) => day === key)?.[1] ?? 0];
+  });
   const weekly = {
     prefix: "last 7 days",
     total: sum(weekRows),
