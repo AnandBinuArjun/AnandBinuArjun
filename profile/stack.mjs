@@ -331,7 +331,7 @@ export async function scanRepository(
   const maxFiles = Math.min(64, Math.max(1, options.maxFilesPerRepository ?? 6));
   const maxManifests = Math.min(16, Math.max(1, options.maxManifestsPerRepository ?? 2));
   async function get(path) {
-    const blobMatch = path.match(/^blobs\\/(.+)$/);
+    const blobMatch = path.match(/^blobs\/(.+)$/);
     if (blobMatch && graphql) {
       const file = bySha.get(blobMatch[1]);
       if (!file) return null;
