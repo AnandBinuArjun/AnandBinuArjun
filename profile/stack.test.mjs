@@ -152,3 +152,43 @@ test("unavailable source preserves languages without reporting absent controls",
     throw Error("API budget exhausted");
   }), /budget/);
 });
+
+test("repository evidence scanning respects API request budgets", async () => {
+  const calls = [];
+  const tree = [
+    ["README.md", 0],
+    ["docs/ATTACK_COVERAGE.md", 1],
+    ["detections/rules/example.yml", 2],
+    ["package.json", 3],
+    ["requirements.txt", 4],
+    ["pyproject.toml", 5],
+  ].map(([path, i]) => ({
+    path,
+    type: "blob",
+    mode: "100644",
+    size: 50,
+    sha: String(i),
+  }));
+  const fake = async (url) => {
+    calls.push(url);
+    if (calls.length === 1) return Response.json({ tree });
+    return Response.json({
+      encoding: "base64",
+      content: Buffer.from('{"dependencies":{"react":"*"}}').toString("base64"),
+    });
+  };
+  const result = await scanRepository(
+    {
+      name: "example",
+      nameWithOwner: "owner/example",
+      defaultBranchRef: { target: { oid: "abc" } },
+    },
+    {},
+    "fixture",
+    fake,
+    { maxFilesPerRepository: 1, maxManifestsPerRepository: 1 },
+  );
+  assert.equal(calls.length, 3);
+  assert.equal(result.signals.partial, true);
+  assert.deepEqual(result.tech, { React: 1 });
+});
