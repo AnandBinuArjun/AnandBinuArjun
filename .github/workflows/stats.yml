@@ -8,6 +8,9 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+
 concurrency:
   group: profile-stats-output
   cancel-in-progress: true
@@ -40,7 +43,7 @@ jobs:
           PY
 
       - name: Publish stats SVG
-        uses: crazy-max/ghaction-github-pages@v3.1.0
+        uses: crazy-max/ghaction-github-pages@c0d7ff0487ee0415efb7f32dab10ea880330b1dd # v3.1.0
         with:
           target_branch: stats-output
           build_dir: dist
