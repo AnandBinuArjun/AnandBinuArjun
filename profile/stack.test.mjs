@@ -6,6 +6,7 @@ import {
   eligible,
   selectStack,
   scanRepository,
+  scanCandidates,
 } from "./stack.mjs";
 const options = {
   enabled: true,
@@ -151,4 +152,36 @@ test("unavailable source preserves languages without reporting absent controls",
   await assert.rejects(scanRepository(repo, {}, "fixture", async () => {
     throw Error("API budget exhausted");
   }), /budget/);
+});
+
+test("bounded scan candidates prioritise showcase and pinned repositories", () => {
+  const repos = [
+    { id: "old", name: "old", oid: "1", pushedAt: "2024-01-01", stars: 500 },
+    { id: "pinned", name: "pinned", oid: "2", pushedAt: "2025-01-01", stars: 1 },
+    { id: "showcase", name: "showcase", oid: "3", pushedAt: "2025-06-01", stars: 1 },
+    { id: "fresh", name: "fresh", oid: "4", pushedAt: "2026-12-26", stars: 2 },
+    { id: "fork", name: "fork", oid: "5", isFork: true, pushedAt: "2026-12-27" },
+    { id: "archived", name: "archived", oid: "6", isArchived: true, pushedAt: "2026-12-27" },
+    { id: "private", name: "private", oid: "7", isPrivate: true, pushedAt: "2026-12-27" },
+  ];
+  const selected = scanCandidates(
+    repos,
+    new Set(["pinned"]),
+    { ...options, maxRepositories: 3 },
+    new Set(["showcase"]),
+  );
+  assert.deepEqual(selected.map((r) => r.name), ["showcase", "pinned", "fresh"]);
+});
+
+test("scan candidate limit is capped and ignores repositories without a default-branch SHA", () => {
+  const repos = Array.from({ length: 30 }, (_, i) => ({
+    id: String(i),
+    name: "repo-" + i,
+    oid: i === 29 ? undefined : "sha-" + i,
+    pushedAt: "2026-12-" + String((i % 27) + 1).padStart(2, "0"),
+  }));
+  assert.equal(
+    scanCandidates(repos, new Set(), { ...options, maxRepositories: 100 }).length,
+    20,
+  );
 });
