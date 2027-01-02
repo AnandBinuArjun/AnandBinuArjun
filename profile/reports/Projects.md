@@ -1,6 +1,6 @@
 # Featured projects
 
-Public repository data through 2027-01-01. A dash means unavailable.
+Public repository data through 2027-01-02. A dash means unavailable.
 
 ## CloudSentinel
 
